@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function owner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    function validId(id) {
+      return id is string && id.matches('^[A-Za-z0-9_-]{1,80}$');
+    }
+
+    function validAttempt(key, data) {
+      return key.matches('^a_[A-Za-z0-9_-]{1,900}$') &&
+        data.keys().hasAll(['kind', 'id', 'selected', 'at', 'day', 'mode']) &&
+        data.keys().hasOnly(['kind', 'id', 'selected', 'at', 'day', 'mode']) &&
+        data.kind == 'attempt' && validId(data.id) &&
+        data.selected is list && data.selected.size() >= 1 && data.selected.size() <= 4 &&
+        data.selected.toSet().size() == data.selected.size() &&
+        validId(data.selected[0]) &&
+        (data.selected.size() < 2 || validId(data.selected[1])) &&
+        (data.selected.size() < 3 || validId(data.selected[2])) &&
+        (data.selected.size() < 4 || validId(data.selected[3])) &&
+        data.at is string && data.at.matches('^([0-9]{4}|[+-][0-9]{6})-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}[.][0-9]{3}Z$') &&
+        data.day is string && data.day.matches('^[0-9]{4}-[0-9]{2}-[0-9]{2}$') &&
+        data.mode in ['daily', 'domain', 'review', 'exam'];
+    }
+
+    function validBookmark(key, data) {
+      return data.keys().hasAll(['kind', 'id', 'saved', 'clock']) &&
+        data.keys().hasOnly(['kind', 'id', 'saved', 'clock']) &&
+        data.kind == 'bookmark' && validId(data.id) && data.saved is bool &&
+        data.clock is int && data.clock <= 9007199254740991 &&
+        ((key == 's_' + data.id && data.saved && data.clock == 0) ||
+         (key.matches('^b_[a-f0-9-]{36}$') && data.clock > 0));
+    }
+
+    match /users/{uid}/studyEvents/{eventId} {
+      allow get, list: if owner(uid);
+      allow create: if owner(uid) &&
+        (validAttempt(eventId, request.resource.data) || validBookmark(eventId, request.resource.data));
+      allow update: if owner(uid) && request.resource.data == resource.data;
+    }
+  }
+}

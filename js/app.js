@@ -1,5 +1,7 @@
 import { correct, dailyPool, day, domains, metrics, percent, reviewPool, score, shuffle } from './quiz.js';
 import { exportHistory, importHistory, initial, storage } from './storage.js';
+import { firebaseConfig } from './firebase-config.js';
+import { createSync } from './sync.js';
 
 const view = document.querySelector('#view');
 const notice = document.querySelector('#notice');
@@ -35,6 +37,12 @@ const bankResponse = fetch('./data/questions.json');
 let bank;
 let history;
 let store;
+let guest;
+let sync;
+let signedIn = false;
+const syncPanel = document.querySelector('#sync-panel');
+const syncControls = Object.fromEntries(['login', 'logout', 'copy', 'status', 'last', 'copy-info']
+  .map(id => [id, document.querySelector('#sync-' + id)]));
 let session;
 let examResult;
 let route = 'dashboard';
@@ -55,12 +63,94 @@ function applyTheme() {
 
 function setTheme(value) {
   history.settings.theme = value;
-  store.save(history);
+  store.save(guest);
   applyTheme();
 }
 
-function record(question, selected, mode, date = new Date()) {
-  history.attempts.push({ id: question.id, selected, mode, day: day(date), at: date.toISOString() });
+function record(answers, mode, date = new Date()) {
+  const attempts = answers.map(([q, selected]) =>
+    ({ id: q.id, selected, mode, day: day(date), at: date.toISOString() }));
+  if (signedIn) sync.addAttempts(attempts);
+  else {
+    guest.attempts.push(...attempts);
+    store.save(guest);
+  }
+}
+
+function syncStatus(state) {
+  const { account, authReady, pending, confirmed, online, error, waiting, last } = state;
+  const label = account ? (account.email || 'Googleアカウント') + ' · ' : '';
+  let message;
+  if (error) message = error;
+  else if (!authReady) message = 'Googleログインを準備しています。';
+  else if (!online) message = pending ? `オフライン · ${pending}件を送信待ち` : 'オフライン · このブラウザで学習できます。';
+  else if (!account) message = 'ログアウト中 · 端末内の履歴を表示しています。';
+  else if (pending) message = `同期中 · ${pending}件を送信待ち`;
+  else message = confirmed ? '同期済み' : 'クラウドの履歴を確認しています。';
+  if (syncControls.status.textContent !== label + message) syncControls.status.textContent = label + message;
+  syncControls.login.hidden = !authReady || Boolean(account);
+  syncControls.logout.hidden = !account;
+  syncControls.copy.hidden = !account;
+  syncControls['copy-info'].hidden = !account;
+  syncControls.login.disabled = waiting || !online;
+  syncControls.logout.disabled = waiting;
+  syncControls.copy.disabled = waiting || !(guest.attempts.length || guest.bookmarks.length);
+  const time = last && new Date(last);
+  syncControls.last.hidden = !time || !Number.isFinite(time.getTime());
+  if (!syncControls.last.hidden) syncControls.last.textContent = '最終同期 ' + time.toLocaleString('ja-JP');
+}
+
+function applyCloudHistory(data, profileChanged) {
+  if (!data && !signedIn) return;
+  signedIn = Boolean(data);
+  history = data ? { ...initial(), attempts: data.attempts, bookmarks: data.bookmarks, settings: guest.settings } : guest;
+  if (profileChanged) {
+    session = null;
+    examResult = null;
+  }
+  // Never replace question controls or in-progress settings edits on a remote update.
+  if (profileChanged || (!session && !examResult && !document.activeElement?.closest('#settings'))) render();
+  else {
+    for (const control of view.querySelectorAll('[data-action="bookmark"]')) {
+      const saved = history.bookmarks.includes(control.dataset.key);
+      control.setAttribute('aria-pressed', String(saved));
+      control.textContent = saved ? '★ ブックマーク済み' : '☆ ブックマーク';
+    }
+  }
+}
+
+function setupSync() {
+  if (!firebaseConfig?.projectId || !firebaseConfig.apiKey || !firebaseConfig.authDomain || !firebaseConfig.appId) {
+    syncControls.status.textContent = 'クラウド同期の設定待ちです。端末内の学習とJSONの入出力を利用できます。';
+    return;
+  }
+  sync = createSync({ bank, changed: applyCloudHistory, status: syncStatus, warn: alertUser });
+  syncControls.login.onclick = () => sync.authenticate(true);
+  syncControls.logout.onclick = () => sync.authenticate(false);
+  syncControls.copy.onclick = () => {
+    if (!confirm(`このブラウザの回答${guest.attempts.length}件とブックマークを、現在のGoogleアカウントにコピーしますか？`)) return;
+    const added = sync.migrate(guest);
+    alertUser(added ? `${added}件を同期に追加しました。元の端末履歴は保持されます。` : 'この端末の履歴はすでに追加されています。');
+  };
+  window.addEventListener('storage', event => sync.storageChanged(event.key, event.newValue));
+  let initializing = false;
+  let ready = false;
+  async function initialize() {
+    if (initializing || ready) return;
+    initializing = true;
+    try {
+      const { connectFirebase } = await import('./firebase-client.js');
+      sync.attach(await connectFirebase(firebaseConfig));
+      ready = true;
+    } catch {
+      syncControls.status.textContent = '同期サービスを読み込めません。端末内で学習できます。接続を確認して再度開いてください。';
+    } finally {
+      initializing = false;
+    }
+  }
+  window.addEventListener('online', () => ready ? sync.reconnect() : initialize());
+  window.addEventListener('offline', () => sync.reconnect());
+  void initialize();
 }
 
 function domainRows(summary, keys = Object.keys(domains)) {
@@ -163,8 +253,10 @@ function historyPage(summary) {
         const ok = q && correct(q, trial.selected);
         return `<div class="history-item"><b>${escape(q?.prompt ?? trial.id)}</b><span class="muted"><time datetime="${trial.day}">${trial.day}</time> · ${modes[trial.mode]} · ${q ? (ok ? '正解' : '不正解') : '問題データなし'}</span>${q ? `<span class="muted">回答 · ${q.options.filter(option => trial.selected.includes(option.id)).map(option => escape(option.text)).join(' / ')}</span>` : ''}</div>`;
       }).join('')}</section>
-    <section class="panel"><h2>データ管理</h2><p class="muted">インポートすると現在の履歴と設定が置き換わります。</p>
-      <div class="actions">${button('export', 'JSONをエクスポート')}${button('import', 'JSONをインポート')}${button('reset', '履歴をリセット')}</div>
+    <section class="panel"><h2>データ管理</h2><p class="muted">${signedIn ?
+      'インポートした回答とブックマークをアカウントに追加します。' :
+      'インポートすると端末内の履歴と設定が置き換わります。'}</p>
+      <div class="actions">${button('export', 'JSONをエクスポート')}${button('import', 'JSONをインポート')}${signedIn ? '' : button('reset', '履歴をリセット')}</div>
       <input id="import-file" type="file" accept=".json,application/json" hidden></section>`;
 }
 
@@ -257,8 +349,7 @@ function start(mode, questions, minutes = 0) {
 function finishExam(timedOut = false) {
   const { questions, selected } = session;
   const date = new Date();
-  for (const q of questions) if (selected.has(q.id)) record(q, selected.get(q.id), 'exam', date);
-  store.save(history);
+  record(questions.filter(q => selected.has(q.id)).map(q => [q, selected.get(q.id)]), 'exam', date);
   examResult = { questions, selected, timedOut };
   session = null;
   if (route !== 'exam') location.hash = 'exam';
@@ -280,6 +371,7 @@ function render(focus = false) {
   if ((page === 'domains' && Object.hasOwn(domains, key)) ||
       (page === 'review' && ['due', 'mistakes', 'saved'].includes(key))) route += '/' + key;
   const current = route.split('/')[0];
+  syncPanel.hidden = current !== 'history';
   for (const a of nav.querySelectorAll('a')) {
     if (a.hash === '#' + current) a.setAttribute('aria-current', 'page');
     else a.removeAttribute('aria-current');
@@ -318,8 +410,11 @@ view.addEventListener('click', event => {
   if (action === 'exam') start('exam', shuffle(bank).slice(0, 30), history.settings.minutes);
   if (action === 'bookmark') {
     const existing = history.bookmarks.includes(key);
-    history.bookmarks = existing ? history.bookmarks.filter(id => id !== key) : [...history.bookmarks, key];
-    store.save(history);
+    if (signedIn) sync.setBookmark(key, !existing);
+    else {
+      guest.bookmarks = existing ? guest.bookmarks.filter(id => id !== key) : [...guest.bookmarks, key];
+      store.save(guest);
+    }
     control.setAttribute('aria-pressed', String(!existing));
     control.textContent = existing ? '☆ ブックマーク' : '★ ブックマーク済み';
   }
@@ -341,8 +436,8 @@ view.addEventListener('click', event => {
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   if (action === 'import') view.querySelector('#import-file').click();
-  if (action === 'reset' && confirm('この端末の学習履歴、ブックマーク、設定を削除しますか？') && store.reset()) {
-    history = initial();
+  if (action === 'reset' && !signedIn && confirm('この端末の学習履歴、ブックマーク、設定を削除しますか？') && store.reset()) {
+    guest = history = initial();
     session = null;
     examResult = null;
     applyTheme();
@@ -357,11 +452,16 @@ view.addEventListener('change', async event => {
     if (!file) return;
     try {
       const candidate = importHistory(await file.text(), bank);
-      if (confirm('インポートしたデータで現在の履歴と設定を置き換えますか？')) {
-        history = candidate;
+      if (signedIn) {
+        if (confirm('このファイルの回答とブックマークを現在のGoogleアカウントに追加しますか？')) {
+          const count = sync.migrate(candidate);
+          alertUser(`${count}件を同期に追加しました。`);
+        }
+      } else if (confirm('インポートしたデータで現在の端末履歴と設定を置き換えますか？')) {
+        guest = history = candidate;
         session = null;
         examResult = null;
-        if (store.save(history)) alertUser('学習履歴をインポートしました。');
+        if (store.save(guest)) alertUser('学習履歴をインポートしました。');
         applyTheme();
         render();
       }
@@ -395,7 +495,7 @@ view.addEventListener('submit', event => {
     history.settings.examDate = values.get('examDate');
     history.settings.minutes = Number(values.get('minutes'));
     history.settings.theme = values.get('theme');
-    if (store.save(history)) alertUser('設定を保存しました。');
+    if (store.save(guest)) alertUser('設定を保存しました。');
     applyTheme();
     render();
     return;
@@ -411,8 +511,7 @@ view.addEventListener('submit', event => {
   notice.hidden = true;
   session.selected.set(q.id, selected);
   session.graded.add(q.id);
-  record(q, selected, session.mode);
-  store.save(history);
+  record([[q, selected]], session.mode);
   render();
   view.querySelector('.feedback')?.focus();
 });
@@ -422,7 +521,7 @@ try {
   if (!response.ok) throw new Error('問題を取得できません');
   bank = await response.json();
   store = storage(bank, alertUser);
-  history = store.load();
+  guest = history = store.load();
   applyTheme();
   for (const a of nav.querySelectorAll('[data-icon]')) a.insertAdjacentHTML('afterbegin', icon(a.dataset.icon));
   theme.addEventListener('click', () => {
@@ -437,8 +536,11 @@ try {
   window.addEventListener('hashchange', () => render(true));
   render();
   setInterval(updateTimer, 250);
+  setupSync();
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js').catch(() => alertUser('オフライン学習の準備に失敗しました。'));
+    navigator.serviceWorker.register('./sw.js').then(async () => {
+      if (firebaseConfig) (await navigator.serviceWorker.ready).active?.postMessage('cache-firebase-sdk');
+    }).catch(() => alertUser('オフライン学習の準備に失敗しました。'));
   }
 } catch {
   view.innerHTML = header('問題を読み込めませんでした', 'ページを再読み込みしてください。ローカルではHTTPサーバーから開いてください。');

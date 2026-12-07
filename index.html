@@ -35,6 +35,17 @@
     <main id="main" tabindex="-1">
       <div id="notice" class="notice" role="status" hidden></div>
       <noscript><p class="notice">このアプリではJavaScriptを使用します。ブラウザの設定で有効にしてください。</p></noscript>
+      <section class="panel" id="sync-panel" aria-labelledby="sync-title" hidden>
+        <div class="section-head"><h2 id="sync-title">端末間同期</h2></div>
+        <p id="sync-status" class="muted" role="status">端末内で学習できます。</p>
+        <p id="sync-last" class="muted" hidden></p>
+        <div class="actions">
+          <button id="sync-login" class="button" type="button" hidden>Googleでログイン</button>
+          <button id="sync-copy" class="button secondary" type="button" hidden>この端末の履歴をコピー</button>
+          <button id="sync-logout" class="button secondary" type="button" hidden>ログアウト</button>
+        </div>
+        <p id="sync-copy-info" class="muted" hidden>ログイン前の端末履歴は、コピー後もこのブラウザに残ります。</p>
+      </section>
       <div id="view"><p class="loading">問題を読み込んでいます…</p></div>
       <footer>GH-900 Study Lab <span>•</span> GitHub Foundations の非公式学習アプリ</footer>
     </main>
