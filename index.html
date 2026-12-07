@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10141f">
+  <meta name="description" content="GitHub Foundationsを日本語のオリジナル問題で学習。">
+  <title>GH-900 Study Lab</title>
+  <link rel="stylesheet" href="./css/style.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon.svg">
+  <link rel="apple-touch-icon" href="./icons/icon-192.png">
+</head>
+<body>
+  <a class="skip" href="#main">本文に移動</a>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#dashboard"><span class="brand-mark" aria-hidden="true">⌘</span><span>GH-900 <b>Study Lab</b></span></a>
+      <span class="top-caption">GitHub Foundations 学習ラボ</span>
+      <button id="theme" type="button" class="theme" aria-label="テーマを切り替える">◐</button>
+    </div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar">
+      <nav id="nav" aria-label="メインメニュー">
+        <a href="#dashboard" data-icon="grid">ダッシュボード</a>
+        <a href="#daily" data-icon="bolt">今日の10問</a>
+        <a href="#domains" data-icon="book">分野別学習</a>
+        <a href="#review" data-icon="repeat">復習</a>
+        <a href="#exam" data-icon="file">模擬試験</a>
+        <a href="#history" data-icon="clock">履歴・設定</a>
+      </nav>
+      <a class="guide" href="https://learn.microsoft.com/ja-jp/credentials/certifications/resources/study-guides/gh-900" target="_blank" rel="noopener">公式試験ガイド ↗</a>
+    </aside>
+    <main id="main" tabindex="-1">
+      <div id="notice" class="notice" role="status" hidden></div>
+      <noscript><p class="notice">このアプリではJavaScriptを使用します。ブラウザの設定で有効にしてください。</p></noscript>
+      <div id="view"><p class="loading">問題を読み込んでいます…</p></div>
+      <footer>GH-900 Study Lab <span>•</span> GitHub Foundations の非公式学習アプリ</footer>
+    </main>
+  </div>
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

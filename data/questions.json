@@ -1,0 +1,965 @@
+[
+  {
+    "id": "gh001",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "顧客が「GitとGitHubは同じ製品ですか」と尋ねました。最も適切な説明はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Gitは分散型バージョン管理システムで、GitHubはGitリポジトリをホストし、共同作業機能を提供する。",
+        "explanation": "Gitは履歴を管理する仕組みです。GitHubはリポジトリのホスティングに加え、プルリクエストなどの機能を提供します。"
+      },
+      {
+        "id": "b",
+        "text": "GitHubへの接続が必要なときだけ、Gitでコミットできる。",
+        "explanation": "Gitのコミットはローカルで作成できます。リモートへの送信は別操作です。"
+      },
+      {
+        "id": "c",
+        "text": "GitHubはGitのコマンドラインクライアントそのものを指す。",
+        "explanation": "GitHubはホスティングと共同作業のプラットフォームです。"
+      },
+      {
+        "id": "d",
+        "text": "Gitはクラウド上にあるリポジトリだけを管理する。",
+        "explanation": "Gitはローカルのリポジトリと履歴を扱えます。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/start-your-journey/what-is-github"
+  },
+  {
+    "id": "gh002",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "電車の中でオフラインになっても、クローン済みのリポジトリで通常行える操作はどれですか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "変更をローカルでコミットする。",
+        "explanation": "コミットはローカルリポジトリに記録されます。"
+      },
+      {
+        "id": "b",
+        "text": "ローカルのコミット履歴を確認する。",
+        "explanation": "ローカルに存在する履歴はネット接続なしで参照できます。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub上のリポジトリにプッシュする。",
+        "explanation": "リモートへ送信するにはリモートに接続する必要があります。"
+      },
+      {
+        "id": "d",
+        "text": "新しいリモートコミットをGitHubからフェッチする。",
+        "explanation": "フェッチにはリモートへの接続が必要です。"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh003",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "同じリポジトリで2人が独立して別の変更を進めたいとき、作業系列を分けるために使うGitの概念はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ブランチ",
+        "explanation": "ブランチを分けると、変更を別々に進めてから必要に応じて統合できます。"
+      },
+      {
+        "id": "b",
+        "text": "タグ",
+        "explanation": "タグは特定の時点を示す参照として使われます。"
+      },
+      {
+        "id": "c",
+        "text": "ステージング領域",
+        "explanation": "ステージング領域は次のコミットに含める内容を準備する場所です。"
+      },
+      {
+        "id": "d",
+        "text": "コミットメッセージ",
+        "explanation": "コミットの内容や理由を伝えるテキストです。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh004",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "顧客向けの説明資料をGitHub Flowで更新します。mainへ取り込むまでの通常の流れはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "作業ブランチでコミットし、プルリクエストを開き、レビュー後にマージする。",
+        "explanation": "既定ブランチから分けた作業をプルリクエストで提案し、確認して統合します。"
+      },
+      {
+        "id": "b",
+        "text": "mainに変更を直接コミットし、後からレビュー用の作業ブランチを作る。",
+        "explanation": "GitHub Flowではまず作業ブランチを作り、変更を提案してから既定ブランチへ取り込みます。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリをクローンすれば、ローカルの変更がmainに反映される。",
+        "explanation": "クローンはリポジトリのコピーを作成する操作です。"
+      },
+      {
+        "id": "d",
+        "text": "Discussionを作成すると変更がmainへマージされる。",
+        "explanation": "Discussionは会話の機能です。変更のレビューと統合にはプルリクエストを使います。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-github/github-flow"
+  },
+  {
+    "id": "gh005",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "Issueに完了状況が分かるチェックリストを記述するには、未完了の項目をどう書き始めますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "- [ ]",
+        "explanation": "Markdownのタスクリスト構文で、未完了のチェックボックスを表示します。"
+      },
+      {
+        "id": "b",
+        "text": "# [ ]",
+        "explanation": "行頭の # は見出しの記号です。"
+      },
+      {
+        "id": "c",
+        "text": "> [ ]",
+        "explanation": "行頭の > は引用を表す記号です。"
+      },
+      {
+        "id": "d",
+        "text": "**[ ]**",
+        "explanation": "アスタリスク2つで囲む書式は太字を表します。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+  },
+  {
+    "id": "gh006",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "複数の部署がそれぞれのGitHub Organizationを使いつつ、会社全体でポリシーを管理したい場合、どのアカウント階層を説明しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enterpriseアカウント",
+        "explanation": "複数のOrganizationをまとめ、企業レベルでポリシーなどを管理できます。"
+      },
+      {
+        "id": "b",
+        "text": "個人アカウント",
+        "explanation": "個人の識別と操作に使います。複数のOrganizationを統括する管理階層ではありません。"
+      },
+      {
+        "id": "c",
+        "text": "Organization内のチーム",
+        "explanation": "チームはOrganizationのメンバーをグループ化する単位です。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリのコラボレーター",
+        "explanation": "個別リポジトリにアクセスする利用者を指し、企業全体の管理単位ではありません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+  },
+  {
+    "id": "gh007",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "外出中のiPhoneでプルリクエストの通知を確認し、コメントを返したいとき、適したGitHubクライアントはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Mobile",
+        "explanation": "iPhoneなどで通知確認やプルリクエストのレビューなどができます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Desktop",
+        "explanation": "デスクトップでGit操作を行うアプリです。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Pages",
+        "explanation": "静的サイトを公開する機能です。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Actions",
+        "explanation": "イベントなどを起点にワークフローを自動実行する機能です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-github/github-mobile"
+  },
+  {
+    "id": "gh008",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "クローンした資料を手元でコミットしましたが、同僚はGitHub上で変更を見つけられません。最初に確認することはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "対象ブランチにコミットをプッシュしたか。",
+        "explanation": "コミット後に対象のリモートブランチへ送ることで、同僚が変更を確認できるようになります。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリにStarを付けたか。",
+        "explanation": "Starは関心のあるリポジトリを記録する機能です。履歴は送信されません。"
+      },
+      {
+        "id": "c",
+        "text": "自分のローカルで再度コミット履歴を表示したか。",
+        "explanation": "履歴の表示は読み取り操作です。"
+      },
+      {
+        "id": "d",
+        "text": "同僚が自分のローカルブランチの名前を把握しているか。",
+        "explanation": "名前を知っていても、未送信のローカルコミットはGitHub上から参照できません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh009",
+    "domain": "repos",
+    "level": "初級",
+    "prompt": "リポジトリを初めて訪れた顧客に、概要と使い始め方を伝える場所はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "README.md",
+        "explanation": "GitHubはリポジトリ内のREADMEを表示し、目的や使い方を伝えられます。"
+      },
+      {
+        "id": "b",
+        "text": "LICENSE",
+        "explanation": "利用、改変、再配布などの条件を示すファイルです。"
+      },
+      {
+        "id": "c",
+        "text": "CODEOWNERS",
+        "explanation": "パスごとのコードオーナーを指定するファイルです。"
+      },
+      {
+        "id": "d",
+        "text": "SECURITY.md",
+        "explanation": "脆弱性の報告方法などのセキュリティポリシーを伝えるファイルです。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes"
+  },
+  {
+    "id": "gh010",
+    "domain": "repos",
+    "level": "上級",
+    "prompt": "通常のプルリクエストで、提案資料の担当チームにレビューを自動依頼したい場合、どの設定が有効ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ベースブランチのCODEOWNERSで対象パスと書き込み権限を持つ可視チームを指定する。",
+        "explanation": "GitHubはベースブランチのCODEOWNERSを参照して、対象ファイルの変更時に指定オーナーへレビューを依頼します。"
+      },
+      {
+        "id": "b",
+        "text": "変更を提案するブランチだけにCODEOWNERSを追加する。",
+        "explanation": "レビュー依頼にはプルリクエストのベースブランチ上の定義が使われます。"
+      },
+      {
+        "id": "c",
+        "text": "README.mdに担当者名を記載する。",
+        "explanation": "利用者への案内になりますが、自動レビュー依頼は発生しません。"
+      },
+      {
+        "id": "d",
+        "text": "担当チームをIssueのラベルにする。",
+        "explanation": "ラベルは分類用です。パスとレビュアーを結び付けません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners"
+  },
+  {
+    "id": "gh011",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "顧客案件ごとに、同じ雛形ファイルから独立したリポジトリを作りたいとき、適した機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "テンプレートリポジトリから作成する。",
+        "explanation": "雛形のファイルとディレクトリ構造を起点に、新規リポジトリを作成できます。"
+      },
+      {
+        "id": "b",
+        "text": "同じリポジトリで案件ごとにタグを付ける。",
+        "explanation": "タグはコミットを識別します。独立したリポジトリは作りません。"
+      },
+      {
+        "id": "c",
+        "text": "Releaseで雛形ファイルを添付する。",
+        "explanation": "成果物の配布には使えますが、案件ごとのリポジトリ作成機能ではありません。"
+      },
+      {
+        "id": "d",
+        "text": "案件ごとにIssueをコピーする。",
+        "explanation": "Issueは会話とタスクの追跡に使います。雛形ファイルの構造は複製しません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-repository-from-a-template"
+  },
+  {
+    "id": "gh012",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "顧客が、対応するマニフェストファイルからGitHubが把握した依存パッケージを確認したいとき、どの機能を案内しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "依存関係グラフ",
+        "explanation": "対応するマニフェストやロックファイルなどから、把握した依存関係を表示します。"
+      },
+      {
+        "id": "b",
+        "text": "Traffic",
+        "explanation": "ビューなどのアクセス動向を示します。"
+      },
+      {
+        "id": "c",
+        "text": "Star",
+        "explanation": "リポジトリへの関心を記録します。"
+      },
+      {
+        "id": "d",
+        "text": "Blame",
+        "explanation": "各行を最後に変更したコミットなどを確認する表示です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/code-security/concepts/supply-chain-security/dependency-graph"
+  },
+  {
+    "id": "gh013",
+    "domain": "collaboration",
+    "level": "初級",
+    "prompt": "製品の使い方に関する質問を受け付け、コミュニティで回答を共有するには何が適していますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Discussions",
+        "explanation": "Q&Aカテゴリを使うと利用者が質問や回答を投稿し、回答済みの情報を共有できます。"
+      },
+      {
+        "id": "b",
+        "text": "プルリクエストのマージキュー",
+        "explanation": "取り込みの順序やチェックを調整する機能です。"
+      },
+      {
+        "id": "c",
+        "text": "CODEOWNERS",
+        "explanation": "パスに対するレビュー担当を指定します。"
+      },
+      {
+        "id": "d",
+        "text": "ブランチ保護",
+        "explanation": "保護対象ブランチへの変更に条件を設けるために使います。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/discussions/collaborating-with-your-community-using-discussions/about-discussions"
+  },
+  {
+    "id": "gh014",
+    "domain": "collaboration",
+    "level": "上級",
+    "prompt": "同じリポジトリのIssue #42を修正するPRが既定ブランチをターゲットにしています。マージ時にIssueを自動で閉じるため、PR本文に何を書きますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Closes #42",
+        "explanation": "対応するキーワードとIssue番号を使うと、既定ブランチへのマージ時に紐づいたIssueが閉じられます。"
+      },
+      {
+        "id": "b",
+        "text": "Related to #42",
+        "explanation": "参照はできますが、Related toは自動クローズのキーワードではありません。"
+      },
+      {
+        "id": "c",
+        "text": "Reviewed #42",
+        "explanation": "Reviewedは自動クローズのキーワードではありません。"
+      },
+      {
+        "id": "d",
+        "text": "Watch #42",
+        "explanation": "通知の購読機能に関連する言葉ですが、自動クローズのキーワードではありません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue"
+  },
+  {
+    "id": "gh015",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "あるリポジトリで、自分宛ての通知に加えて、すべてのアクティビティの通知を受けたい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "リポジトリのWatchの設定でAll Activityを選ぶ。",
+        "explanation": "リポジトリ単位の購読設定で、すべてのアクティビティを対象にできます。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリをStarする。",
+        "explanation": "Starは関心のあるリポジトリを記録する操作で、全通知の購読設定とは別です。"
+      },
+      {
+        "id": "c",
+        "text": "自分をチームから外す。",
+        "explanation": "チーム所属を変えても、対象リポジトリの全通知は購読されません。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリを自分のアカウントにフォークする。",
+        "explanation": "フォークはコピーを作成する機能です。元リポジトリの通知購読を変更しません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications"
+  },
+  {
+    "id": "gh016",
+    "domain": "collaboration",
+    "level": "初級",
+    "prompt": "営業支援チームが、リポジトリ管理しているHTML・CSS・JavaScriptをWebサイトとして公開したい場合は何を案内しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Pages",
+        "explanation": "リポジトリ内の静的ファイルをWebサイトとして配信できます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Wiki",
+        "explanation": "リポジトリに紐づけてドキュメントを共同編集する機能です。"
+      },
+      {
+        "id": "c",
+        "text": "Gist",
+        "explanation": "コード片や小さなファイルを共有する用途に向いています。"
+      },
+      {
+        "id": "d",
+        "text": "Projects",
+        "explanation": "Issueやプルリクエストを整理して作業状況を追跡する機能です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages"
+  },
+  {
+    "id": "gh017",
+    "domain": "development",
+    "level": "初級",
+    "prompt": "プルリクエストが開かれたときにテストを自動実行したい場合、どの機能が適していますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Actions",
+        "explanation": "プルリクエストなどのイベントを条件として、ワークフローでテストを実行できます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Discussions",
+        "explanation": "質問や議論を蓄積する機能です。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Projectsのボードビュー",
+        "explanation": "作業項目を列で整理するための表示です。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Desktop",
+        "explanation": "デスクトップからGit操作を行えますが、イベント駆動のテストを定義する機能とは異なります。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+  },
+  {
+    "id": "gh018",
+    "domain": "development",
+    "level": "上級",
+    "prompt": "GitHub Copilotのクラウドエージェント（旧称coding agent）にIssueの実装を任せる提案で、適切な説明はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub上でタスクを委任でき、生成されたプルリクエストを人がレビューできる。",
+        "explanation": "エージェントは独立した環境で作業し、変更をレビューベースのワークフローに提出できます。"
+      },
+      {
+        "id": "b",
+        "text": "Issueを開くだけで、リポジトリの全ブランチが自動更新される。",
+        "explanation": "作業の委任が必要で、すべてのブランチを自動更新する機能ではありません。"
+      },
+      {
+        "id": "c",
+        "text": "エージェントの生成結果はレビューを省略して自動で本番配信される。",
+        "explanation": "変更はプルリクエストで確認できます。生成自体が本番配信を意味するわけではありません。"
+      },
+      {
+        "id": "d",
+        "text": "ローカルのIDEを開いている間だけ、委任された作業が進む。",
+        "explanation": "クラウドエージェントはGitHub上の環境で非同期に作業できます。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github"
+  },
+  {
+    "id": "gh019",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "新規参加者にも同じ言語ランタイムと開発ツールを用意したいとき、Codespacesで何をリポジトリに保存しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "devcontainer.jsonなどの開発コンテナー設定",
+        "explanation": "イメージや追加ツールなど、開発環境の構成をコードとして共有できます。"
+      },
+      {
+        "id": "b",
+        "text": "各開発者のGitHub通知設定",
+        "explanation": "通知設定は開発環境のランタイム構成を定義しません。"
+      },
+      {
+        "id": "c",
+        "text": "CODEOWNERSファイル",
+        "explanation": "ファイルのレビュー担当を指定します。"
+      },
+      {
+        "id": "d",
+        "text": "各担当者が手元で使用する秘密鍵",
+        "explanation": "秘密鍵の共有は環境構成の手段ではありません。コンテナー構成で再現できる環境を定義します。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers"
+  },
+  {
+    "id": "gh020",
+    "domain": "development",
+    "level": "上級",
+    "prompt": "ブラウザーだけで小さな文章修正と、ターミナルを利用したビルドを行う提案として、正しいものを2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "文章の編集・コミットにはgithub.devを利用できる。",
+        "explanation": "github.devはブラウザ内で動く軽量エディターで、編集やコミットが可能です。"
+      },
+      {
+        "id": "b",
+        "text": "ターミナルでビルドする作業にはCodespacesを利用できる。",
+        "explanation": "Codespacesはクラウドの開発環境を提供し、ターミナルからコマンドを実行できます。"
+      },
+      {
+        "id": "c",
+        "text": "github.devには通常、クラウド仮想マシンと実行用ターミナルが含まれる。",
+        "explanation": "github.devはブラウザ内のエディターです。計算環境が必要な場合はCodespacesが候補になります。"
+      },
+      {
+        "id": "d",
+        "text": "Codespacesはコードの閲覧専用なのでコミットには使えない。",
+        "explanation": "Codespacesでは編集、Git操作、実行やデバッグを行えます。"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/codespaces/the-githubdev-web-based-editor"
+  },
+  {
+    "id": "gh021",
+    "domain": "projects",
+    "level": "中級",
+    "prompt": "部門会議ではステータス別のカンバン、経営向け報告では日付を使うタイムラインを見せたい場合、どの構成が適していますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "同じProjectでボードビューとロードマップビューを使う。",
+        "explanation": "Projectsでは同じ項目を、ステータスのボードや日付のロードマップなど別のビューで表示できます。"
+      },
+      {
+        "id": "b",
+        "text": "ボードにIssueを移動すると、ロードマップにも別のIssueを複製する必要がある。",
+        "explanation": "ビューは同じProjectの項目を別のレイアウトで表示できます。"
+      },
+      {
+        "id": "c",
+        "text": "ステータスはWiki、日付はCODEOWNERSで表現する。",
+        "explanation": "Wikiは文書管理、CODEOWNERSはレビュー担当指定の機能です。"
+      },
+      {
+        "id": "d",
+        "text": "同じProjectにレイアウトを1種類しか保持できないので、新しいOrganizationが必要になる。",
+        "explanation": "Projectは複数のビューを設定できます。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view"
+  },
+  {
+    "id": "gh022",
+    "domain": "projects",
+    "level": "中級",
+    "prompt": "顧客への次回リリースに向け、同一リポジトリのIssueとPRをまとめて完了状況を見たいときに適した機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "マイルストーン",
+        "explanation": "IssueやPRを達成時点ごとにまとめ、進捗を確認できます。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのStar",
+        "explanation": "リポジトリを記録する機能で、作業項目の進捗は追跡しません。"
+      },
+      {
+        "id": "c",
+        "text": "Issueの担当者だけを同じ人にする。",
+        "explanation": "担当は明確になりますが、リリースのまとまりとして進捗を追うにはマイルストーンが適しています。"
+      },
+      {
+        "id": "d",
+        "text": "保存済み返信",
+        "explanation": "頻繁に使う回答文を再利用する機能です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/about-milestones"
+  },
+  {
+    "id": "gh023",
+    "domain": "projects",
+    "level": "上級",
+    "prompt": "IssueがクローズされたらProjectのStatusをDoneに反映したい場合、適切な設定はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Projectsの組み込みワークフローで、項目が閉じられたときにStatusを設定する。",
+        "explanation": "組み込みの自動化で、対象イベントに応じてフィールドを更新できます。"
+      },
+      {
+        "id": "b",
+        "text": "Projectのレイアウトを表からボードに変える。",
+        "explanation": "レイアウト変更は表示を切り替えます。同じ項目のStatusを自動で変更しません。"
+      },
+      {
+        "id": "c",
+        "text": "IssueのテンプレートをMarkdownにする。",
+        "explanation": "テンプレートは作成時の記入内容を標準化します。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリにマイルストーンを作る。",
+        "explanation": "マイルストーンは進捗を追跡するために作業をまとめますが、それだけではStatusは更新されません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations"
+  },
+  {
+    "id": "gh024",
+    "domain": "security",
+    "level": "初級",
+    "prompt": "パスワードが漏えいしても、攻撃者がパスワードだけでログインできるリスクを下げたい場合の対策はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "二要素認証を有効にする。",
+        "explanation": "パスワードに加え、別の認証要素を要求することでアカウントを保護できます。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリ名を変更する。",
+        "explanation": "名称変更はログイン時の認証を強化しません。"
+      },
+      {
+        "id": "c",
+        "text": "同じパスワードを複数サービスで使う。",
+        "explanation": "一つのサービスの漏えいが他サービスへのアクセスにつながる危険があります。"
+      },
+      {
+        "id": "d",
+        "text": "プロフィールを非公開にする。",
+        "explanation": "公開情報の範囲を制御する機能で、サインイン時の認証は追加しません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/about-two-factor-authentication"
+  },
+  {
+    "id": "gh025",
+    "domain": "security",
+    "level": "上級",
+    "prompt": "mainへの通常の取り込みにレビューの承認とCIの成功を必須にしたい場合、どの設定を組み合わせますか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "プルリクエストを必須とし、承認レビューを要求する。",
+        "explanation": "ブランチ保護で、マージ前に承認が必要となるルールを設定できます。"
+      },
+      {
+        "id": "b",
+        "text": "必要なステータスチェックの合格を要求する。",
+        "explanation": "CIが報告する対象のチェックを、取り込み前に通す条件にできます。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリをプライベートにする。",
+        "explanation": "可視性を制御します。レビューやステータスチェックは別の設定です。"
+      },
+      {
+        "id": "d",
+        "text": "PRテンプレートに「CI成功」と書く。",
+        "explanation": "記入を促せますが、それだけではルールとして強制されません。"
+      }
+    ],
+    "answers": [
+      "a",
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+  },
+  {
+    "id": "gh026",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "コードの読み取りとIssue・PRの整理は行う一方、コードを書き込ませたくない担当者に適した最小の標準リポジトリロールはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Triage",
+        "explanation": "コード書き込み権限を付与せずに、Issueやプルリクエストを管理するための権限を与えます。"
+      },
+      {
+        "id": "b",
+        "text": "Read",
+        "explanation": "閲覧などに使います。IssueやPRを分類・整理する操作にはTriageが適しています。"
+      },
+      {
+        "id": "c",
+        "text": "Write",
+        "explanation": "リポジトリへのコード書き込み権限も付与するため、要件を超えます。"
+      },
+      {
+        "id": "d",
+        "text": "Admin",
+        "explanation": "アクセスや設定などの管理権限を含みます。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+  },
+  {
+    "id": "gh027",
+    "domain": "security",
+    "level": "上級",
+    "prompt": "顧客が、自社のIDプロバイダーでGitHub上の従業員アカウントのライフサイクルを管理したいと言っています。どの構成を検討しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Enterprise Managed Users",
+        "explanation": "対応するIDプロバイダーから管理対象ユーザーをプロビジョニングし、認証とアカウントを企業で管理できます。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのBranch protection",
+        "explanation": "ブランチへの変更を制御する機能です。"
+      },
+      {
+        "id": "c",
+        "text": "Organizationのチームだけを設定する。",
+        "explanation": "チームはアクセスの管理単位です。単独でIDプロバイダーからアカウントを管理対象として発行する機能ではありません。"
+      },
+      {
+        "id": "d",
+        "text": "各従業員がMarketplaceアプリをインストールする。",
+        "explanation": "Marketplaceはアプリなどを探す場所です。企業のアカウントライフサイクル管理とは別です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users"
+  },
+  {
+    "id": "gh028",
+    "domain": "community",
+    "level": "初級",
+    "prompt": "利用しているオープンソースの開発者を経済的に支援したい場合、どの機能が適していますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Sponsors",
+        "explanation": "対象の開発者やプロジェクトなどへの資金支援に利用できます。"
+      },
+      {
+        "id": "b",
+        "text": "Star",
+        "explanation": "関心や評価を示したり、後から参照したりする機能です。"
+      },
+      {
+        "id": "c",
+        "text": "Watch",
+        "explanation": "アクティビティの通知を購読する機能です。"
+      },
+      {
+        "id": "d",
+        "text": "Fork",
+        "explanation": "独自に変更できるコピーを作成する機能です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors"
+  },
+  {
+    "id": "gh029",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "顧客がGitHubと連携する外部サービスを探しています。案内先として適切なのはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Marketplace",
+        "explanation": "GitHubのワークフローに追加できるアプリやActionsを探せます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Sponsors",
+        "explanation": "オープンソースへの資金支援の機能です。"
+      },
+      {
+        "id": "c",
+        "text": "Gitのコミット履歴",
+        "explanation": "リポジトリ内の変更の記録を確認します。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Projects",
+        "explanation": "作業の整理・追跡に使います。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace"
+  },
+  {
+    "id": "gh030",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "書き込み権限のない公開リポジトリに変更を提案するため、自分のGitHubアカウントにコピーを作成したい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "フォークを作成し、そこから元リポジトリのブランチにプルリクエストを開く。",
+        "explanation": "フォークは元リポジトリと関係を持ち、自分のコピーで作業して元へ変更を提案できます。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリにStarを付け、元リポジトリへ直接プッシュする。",
+        "explanation": "Starはアクセス権を付与しません。"
+      },
+      {
+        "id": "c",
+        "text": "元リポジトリのリリースを作成する。",
+        "explanation": "配布用のスナップショットを公開する機能で、提案用のコピーは作成しません。"
+      },
+      {
+        "id": "d",
+        "text": "自分のローカルへクローンするだけで、GitHub上にフォークが作られる。",
+        "explanation": "クローンはローカルコピーの作成です。GitHubアカウント側のフォークは別操作です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/pull-requests/reference/forks"
+  }
+]
