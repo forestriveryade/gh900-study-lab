@@ -146,3 +146,6 @@ input:not([type=radio],[type=checkbox]), select { min-height:44px; max-width:100
   .panel { padding:18px }
 }
 @media (max-width:375px) { nav .icon { display:none } }
+
+#sync-status { overflow-wrap: anywhere }
+#sync-panel .actions { margin: 8px 0 }

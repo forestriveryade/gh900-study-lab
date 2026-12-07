@@ -29,3 +29,7 @@
 - Node.js 24で、問題データ、採点、集計、復習、JSONの往復と不正JSON、保存・復元・リセットの8テストを実行。
 - LinuxのChromium 156で、幅320・390・768・1440pxのダッシュボードと狭幅の学習・設定画面、サブパス、回答と解説、復習、模試の見直しとタイムアウト、履歴インポートと再読み込み、Service Worker経由のオフライン起動を検証。JavaScript未捕捉例外なし。
 - iPhone実機、macOS/iOS Safari、Google Chrome製品版でのブラウザテストと、公開環境での確認は未実施。
+
+## v1.1 端末間同期
+
+同期時もv1の履歴を維持する。設計、Firebase設定と検証手順は [Firebase同期の設定ガイド](FIREBASE_SYNC.md) を参照。
