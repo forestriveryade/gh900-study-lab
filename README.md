@@ -1,6 +1,6 @@
 # GH-900 Study Lab
 
-GitHub Foundations (GH-900) Study App。日本語のオリジナル問題30問で、受験対策と顧客への製品説明に役立つ知識を学びます。
+GitHub Foundations (GH-900) Study App。日本語のオリジナル問題100問で、受験対策と顧客への製品説明に役立つ知識を学びます。
 
 ## 学習する
 

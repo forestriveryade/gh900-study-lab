@@ -297,7 +297,7 @@
       {
         "id": "a",
         "text": "ベースブランチのCODEOWNERSで対象パスと書き込み権限を持つ可視チームを指定する。",
-        "explanation": "GitHubはベースブランチのCODEOWNERSを参照して、対象ファイルの変更時に指定オーナーへレビューを依頼します。"
+        "explanation": "GitHubはベースブランチのCODEOWNERSを参照します。チームは可視で、チーム自体にリポジトリへの書き込み権限が必要です。"
       },
       {
         "id": "b",
@@ -928,7 +928,7 @@
     "answers": [
       "a"
     ],
-    "reference": "https://docs.github.com/en/apps/github-marketplace/github-marketplace-overview/about-github-marketplace"
+    "reference": "https://docs.github.com/en/search-github/searching-on-github/searching-github-marketplace"
   },
   {
     "id": "gh030",
@@ -961,5 +961,2250 @@
       "a"
     ],
     "reference": "https://docs.github.com/en/pull-requests/reference/forks"
+  },
+  {
+    "id": "gh031",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "リポジトリの「コミット」とは何ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "作業ツリーの未保存ファイル一覧",
+        "explanation": "未保存の編集はコミットに含まれません。"
+      },
+      {
+        "id": "b",
+        "text": "リモートの接続先URL",
+        "explanation": "接続先はリモート設定に登録します。"
+      },
+      {
+        "id": "c",
+        "text": "レビュー担当者の一覧",
+        "explanation": "レビュー担当はGitHubのPRなどで管理します。"
+      },
+      {
+        "id": "d",
+        "text": "ある時点の変更内容と作者などを記録した単位",
+        "explanation": "コミットはスナップショットとメタデータを履歴に記録します。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh032",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "2つのファイルを編集しましたが、今回は片方だけをコミットします。通常のステージングの使い方として適切なのはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "対象ファイルだけを git add してから git commit する",
+        "explanation": "次のコミットに入れる変更だけをステージします。"
+      },
+      {
+        "id": "b",
+        "text": "git add . で両方をステージする",
+        "explanation": "両方をステージすると、通常のコミットには両方が含まれます。"
+      },
+      {
+        "id": "c",
+        "text": "両方を編集したまま git log を実行する",
+        "explanation": "履歴の表示はステージングを行いません。"
+      },
+      {
+        "id": "d",
+        "text": "git fetch の対象ファイルに片方を指定する",
+        "explanation": "fetchはリモート履歴の取得に使う操作です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://git-scm.com/docs/git-add"
+  },
+  {
+    "id": "gh033",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "同僚が公開した最新コミットを取得し、手元の作業ブランチにはまだ統合したくありません。どの操作を選びますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git commit",
+        "explanation": "ローカルでステージした変更を記録します。"
+      },
+      {
+        "id": "b",
+        "text": "git fetch",
+        "explanation": "リモートから変更や参照を取得し、作業中のブランチへの統合は行いません。"
+      },
+      {
+        "id": "c",
+        "text": "git pull",
+        "explanation": "通常は取得した変更の統合まで行います。"
+      },
+      {
+        "id": "d",
+        "text": "git push",
+        "explanation": "ローカルの参照やコミットをリモートへ送ります。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://git-scm.com/docs/git-fetch"
+  },
+  {
+    "id": "gh034",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "新しいMacで、GitHub上の既存リポジトリの履歴を含むローカルコピーを作る操作はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git status",
+        "explanation": "現在のリポジトリの変更状態を表示します。"
+      },
+      {
+        "id": "b",
+        "text": "git diff",
+        "explanation": "比較対象間の差分を表示します。"
+      },
+      {
+        "id": "c",
+        "text": "git clone",
+        "explanation": "リポジトリを複製し、通常は既定ブランチをチェックアウトします。"
+      },
+      {
+        "id": "d",
+        "text": "git init",
+        "explanation": "空のGitリポジトリを初期化し、既存のリモート履歴は取得しません。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://git-scm.com/docs/git-clone"
+  },
+  {
+    "id": "gh035",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "コミット前に、ステージ済み・未ステージ・未追跡のファイルを一覧で確かめるには何を実行しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git log",
+        "explanation": "コミット履歴が中心で、未追跡ファイルの確認には使いません。"
+      },
+      {
+        "id": "b",
+        "text": "git tag",
+        "explanation": "タグの一覧表示や作成に使います。"
+      },
+      {
+        "id": "c",
+        "text": "git remote",
+        "explanation": "リモート接続先の一覧表示や管理に使います。"
+      },
+      {
+        "id": "d",
+        "text": "git status",
+        "explanation": "作業ツリーとインデックスの状態を表示します。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://git-scm.com/docs/git-status"
+  },
+  {
+    "id": "gh036",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "ローカルで未ステージの変更行を確認したいとき、既定の比較対象が適切なのはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git diff",
+        "explanation": "引数なしのgit diffは作業ツリーとステージング領域を比較します。"
+      },
+      {
+        "id": "b",
+        "text": "git diff --staged",
+        "explanation": "ステージング領域とHEADの差分を表示します。"
+      },
+      {
+        "id": "c",
+        "text": "git log",
+        "explanation": "既存のコミットの履歴を表示します。"
+      },
+      {
+        "id": "d",
+        "text": "git add",
+        "explanation": "変更をステージする操作です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://git-scm.com/docs/git-diff"
+  },
+  {
+    "id": "gh037",
+    "domain": "basics",
+    "level": "上級",
+    "prompt": "共有済みコミットの変更を打ち消したい一方、チームの共有履歴は書き換えられません。どの操作を選びますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git fetch で履歴を取り込む",
+        "explanation": "リモートから取得するだけで反対の変更は作りません。"
+      },
+      {
+        "id": "b",
+        "text": "git revert で打ち消しのコミットを作る",
+        "explanation": "反対の変更を新しいコミットとして記録し、元の履歴を保てます。"
+      },
+      {
+        "id": "c",
+        "text": "git reset --hard で対象を消して強制プッシュする",
+        "explanation": "ブランチを巻き戻す方法で、共有履歴の書き換えにつながります。"
+      },
+      {
+        "id": "d",
+        "text": "作業ブランチにタグを追加する",
+        "explanation": "タグは参照を作るだけで変更を打ち消しません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://git-scm.com/docs/git-revert"
+  },
+  {
+    "id": "gh038",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "公開した顧客デモのバージョンを特定のコミットに紐付け、作業ブランチが進んでも参照したい場合は何を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ステージング領域",
+        "explanation": "次のコミットを準備する場所です。"
+      },
+      {
+        "id": "b",
+        "text": "リモート名だけ",
+        "explanation": "リモート名は接続先を指し、個別のバージョンを特定しません。"
+      },
+      {
+        "id": "c",
+        "text": "バージョン名を付けたGitタグ",
+        "explanation": "タグは特定のコミットを指す名前として使えます。"
+      },
+      {
+        "id": "d",
+        "text": "最新コミットを指し続ける作業ブランチ",
+        "explanation": "新しいコミットでブランチの参照先は進みます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://git-scm.com/docs/git-tag"
+  },
+  {
+    "id": "gh039",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "バージョン管理を導入する利点として適切なのはどれですか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "変更履歴から、誰が何を変更したかを追える",
+        "explanation": "コミットには変更に加え作者などの情報が残ります。"
+      },
+      {
+        "id": "b",
+        "text": "すべての変更の正しさを自動で保証できる",
+        "explanation": "品質確認にはレビューやテストなどが必要です。"
+      },
+      {
+        "id": "c",
+        "text": "機密情報へのアクセス制御が自動で設定される",
+        "explanation": "履歴管理と共有先の権限設定は別の作業です。"
+      },
+      {
+        "id": "d",
+        "text": "複数の変更の前後を比較できる",
+        "explanation": "記録した時点間の差分を調べられます。"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh040",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "GitHub Flowで、レビューがまだ不要な作業途中のPRを早めに共有したい場合は何を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "下書きプルリクエスト",
+        "explanation": "下書きとして共有し、準備ができてからレビュー可能にできます。"
+      },
+      {
+        "id": "b",
+        "text": "既定ブランチへの直接マージ",
+        "explanation": "変更途中でも取り込まれてしまいます。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリのスター",
+        "explanation": "PRの状態を操作しません。"
+      },
+      {
+        "id": "d",
+        "text": "固定コメント",
+        "explanation": "コメントの表示方法であり、レビュー準備状態を表しません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-github/github-flow"
+  },
+  {
+    "id": "gh041",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "作業Aのレビューを待っている間に、Aに依存しない作業Bを始めます。PRにAの差分を混ぜないために適切な開始方法はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Bの作業内容を既定ブランチへ直接コミットする",
+        "explanation": "PRで独立に提案する作業手順になりません。"
+      },
+      {
+        "id": "b",
+        "text": "最新の既定ブランチからB用ブランチを作る",
+        "explanation": "独立した変更を別ブランチとPRに分けられます。"
+      },
+      {
+        "id": "c",
+        "text": "A用ブランチにBを追記する",
+        "explanation": "AのPRにもBの差分が入ります。"
+      },
+      {
+        "id": "d",
+        "text": "A用ブランチからBを分岐して、既定ブランチを比較先にする",
+        "explanation": "Aの未マージの差分がBのPRに含まれ得ます。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-github/github-flow"
+  },
+  {
+    "id": "gh042",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "Issueで短いコマンド git status を文中のコードとして表示する書き方はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "# git status",
+        "explanation": "行頭の番号記号は見出しを表します。"
+      },
+      {
+        "id": "b",
+        "text": "> git status",
+        "explanation": "行頭の山括弧は引用ブロックを表します。"
+      },
+      {
+        "id": "c",
+        "text": "`git status`",
+        "explanation": "1個ずつのバッククォートでインラインコードになります。"
+      },
+      {
+        "id": "d",
+        "text": "**git status**",
+        "explanation": "アスタリスク2個は太字です。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+  },
+  {
+    "id": "gh043",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "PR本文でクリックできる「手順書」というラベルをURLに結び付けるMarkdown構文はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "(手順書)[https://example.com/runbook]",
+        "explanation": "括弧の順序がMarkdownリンク構文と異なります。"
+      },
+      {
+        "id": "b",
+        "text": "![手順書](https://example.com/runbook)",
+        "explanation": "先頭の感嘆符付きは画像の構文です。"
+      },
+      {
+        "id": "c",
+        "text": "`[手順書](https://example.com/runbook)`",
+        "explanation": "バッククォートの中はコードとして表示されます。"
+      },
+      {
+        "id": "d",
+        "text": "[手順書](https://example.com/runbook)",
+        "explanation": "角括弧に表示文字列、丸括弧にリンク先を書きます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+  },
+  {
+    "id": "gh044",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "PRに複数行のJSON例を貼り、構文の強調表示も行いたいときの書き方はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "コードフェンス開始の3個のバッククォートの直後に json と書き、末尾もコードフェンスで閉じる",
+        "explanation": "開始フェンスの言語識別子で強調表示を指定できます。"
+      },
+      {
+        "id": "b",
+        "text": "各行の先頭に # を付ける",
+        "explanation": "行は見出しとして解釈されます。"
+      },
+      {
+        "id": "c",
+        "text": "引用記号 > のあとにJSONを置くだけにする",
+        "explanation": "引用表示になり、JSONの言語指定は行われません。"
+      },
+      {
+        "id": "d",
+        "text": "JSONの全体をアスタリスク2個で囲む",
+        "explanation": "太字の構文で、整形済みコードブロックにはなりません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax"
+  },
+  {
+    "id": "gh045",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "部署の共用リポジトリを社員個人に依存せず保有し、メンバーの変更にも対応したい場合はどこで所有しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "プロジェクトのラベル",
+        "explanation": "ラベルは作業項目の分類用です。"
+      },
+      {
+        "id": "b",
+        "text": "部署のGitHub Organization",
+        "explanation": "組織がリポジトリを所有し、個人アカウントをメンバーにできます。"
+      },
+      {
+        "id": "c",
+        "text": "担当者の個人アカウント",
+        "explanation": "共同編集しても所有者はその個人アカウントです。"
+      },
+      {
+        "id": "d",
+        "text": "チーム名のブランチ",
+        "explanation": "ブランチは履歴の参照で、アカウントの所有主体ではありません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts"
+  },
+  {
+    "id": "gh046",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "技術サポート担当がローカルファイルの差分を確認し、GUIでコミットしたい場合に適した製品はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Pages",
+        "explanation": "Webサイトの公開に使います。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Sponsors",
+        "explanation": "オープンソースの資金支援に使います。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Desktop",
+        "explanation": "デスクトップのGUIから変更確認やコミットなどのGit操作ができます。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Mobile",
+        "explanation": "モバイルでのレビューや通知管理が中心です。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/desktop/overview/about-github-desktop"
+  },
+  {
+    "id": "gh047",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "リポジトリを移転し、手元のローカルコピーで origin だけ新しいURLへ向けたい場合の操作はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git rename origin 新しいURL",
+        "explanation": "既存リモートのURLを更新するコマンドではありません。"
+      },
+      {
+        "id": "b",
+        "text": "git branch -m origin 新しいURL",
+        "explanation": "ブランチ名を変更するコマンドです。"
+      },
+      {
+        "id": "c",
+        "text": "git log origin",
+        "explanation": "参照できる履歴を表示しても接続先は変わりません。"
+      },
+      {
+        "id": "d",
+        "text": "git remote set-url origin 新しいURL",
+        "explanation": "既存リモートのURLを変更できます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/get-started/git-basics/managing-remote-repositories"
+  },
+  {
+    "id": "gh048",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "レビューで指摘を受けてPRの出所ブランチに修正をプッシュした場合、既存PRはどうなりますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "新しいコミットを含む差分に更新される",
+        "explanation": "PRはブランチを比較するため、同じ出所ブランチの追加変更が表示されます。"
+      },
+      {
+        "id": "b",
+        "text": "修正を含むPRを毎回新規作成する必要がある",
+        "explanation": "同じPR上で修正と追加レビューを続けられます。"
+      },
+      {
+        "id": "c",
+        "text": "マージされるまでは新しいコミットを表示できない",
+        "explanation": "マージ前のPRで追加の変更をレビューできます。"
+      },
+      {
+        "id": "d",
+        "text": "レビューコメントがすべて自動で解決扱いになる",
+        "explanation": "修正のプッシュとレビュー会話の解決は別の操作です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-github/github-flow"
+  },
+  {
+    "id": "gh049",
+    "domain": "basics",
+    "level": "初級",
+    "prompt": "Gitにおけるリモートの説明として正しいものはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "PRのレビューを担当する人",
+        "explanation": "レビュー担当とGitの接続先は別の概念です。"
+      },
+      {
+        "id": "b",
+        "text": "他の場所のリポジトリを参照するための設定",
+        "explanation": "よく使う接続先に origin などの名前を付けられます。"
+      },
+      {
+        "id": "c",
+        "text": "作業ツリーと直前のコミットの差分",
+        "explanation": "差分はローカルで比較できる変更内容です。"
+      },
+      {
+        "id": "d",
+        "text": "コミットを識別するハッシュ",
+        "explanation": "ハッシュは履歴内のコミットなどを識別します。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/get-started/using-git/about-git"
+  },
+  {
+    "id": "gh050",
+    "domain": "basics",
+    "level": "中級",
+    "prompt": "別ブランチの変更と現在のブランチの変更を統合する操作はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "git status",
+        "explanation": "作業ツリーの変更状態を表示します。"
+      },
+      {
+        "id": "b",
+        "text": "git diff",
+        "explanation": "変更内容の比較はできますが、履歴は統合しません。"
+      },
+      {
+        "id": "c",
+        "text": "git merge",
+        "explanation": "変更履歴を統合します。状況によっては競合の解消が必要です。"
+      },
+      {
+        "id": "d",
+        "text": "git clone",
+        "explanation": "別のリポジトリのコピーを作成します。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://git-scm.com/docs/git-merge"
+  },
+  {
+    "id": "gh051",
+    "domain": "repos",
+    "level": "初級",
+    "prompt": "外部の参加者に、変更提案の流れやテストの実施方法を案内する専用ファイルはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "LICENSE",
+        "explanation": "プロジェクトの利用・改変・配布条件に関するファイルです。"
+      },
+      {
+        "id": "b",
+        "text": "SECURITY.md",
+        "explanation": "脆弱性の報告方法や対象バージョンの案内に使います。"
+      },
+      {
+        "id": "c",
+        "text": "CODEOWNERS",
+        "explanation": "パスごとのレビュー担当の設定です。"
+      },
+      {
+        "id": "d",
+        "text": "CONTRIBUTING.md",
+        "explanation": "参加手順や期待される作業を案内するためのファイルです。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/setting-guidelines-for-repository-contributors"
+  },
+  {
+    "id": "gh052",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "プロジェクトがサポートするバージョンと脆弱性報告先をまとめるにはどのファイルが適していますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "SECURITY.md",
+        "explanation": "サポート対象と安全な報告手順を明示できます。"
+      },
+      {
+        "id": "b",
+        "text": "CONTRIBUTING.md",
+        "explanation": "一般的な参加・変更提案のガイドです。"
+      },
+      {
+        "id": "c",
+        "text": "LICENSE",
+        "explanation": "コードの利用条件を伝えるためのファイルです。"
+      },
+      {
+        "id": "d",
+        "text": ".gitignore",
+        "explanation": "Gitの追跡対象から除くパターンを指定します。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/configure-vulnerability-reporting/add-security-policy"
+  },
+  {
+    "id": "gh053",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "公開リポジトリのコードを自社製品に組み込む案が出ました。最初に調べるべきなのは何ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "最新コミットの作者が誰か",
+        "explanation": "著作者の表示だけで再配布条件は分かりません。"
+      },
+      {
+        "id": "b",
+        "text": "ライセンスが利用と再配布をどう許可しているか",
+        "explanation": "公開されていることだけでは、著作権上の利用条件は確定しません。"
+      },
+      {
+        "id": "c",
+        "text": "Starが何件付いているか",
+        "explanation": "人気や関心の目安になっても利用条件は分かりません。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチの名前がmainか",
+        "explanation": "ブランチ名から利用の許諾は判断できません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/licensing-a-repository"
+  },
+  {
+    "id": "gh054",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "GitHub上でWebから説明文を直し、既定ブランチへの反映はレビュー後にしたい場合、編集画面でどう進めますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "変更内容をコード所有者の一覧に貼り付ける",
+        "explanation": "コード所有者の設定からファイルは編集されません。"
+      },
+      {
+        "id": "b",
+        "text": "変更したファイルをStarする",
+        "explanation": "Starは変更を保存する仕組みではありません。"
+      },
+      {
+        "id": "c",
+        "text": "変更を新しいブランチにコミットしてPRを作成する",
+        "explanation": "Web編集でもブランチを作成し、変更をPRで提案できます。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチへコミットしたあとPRを作る",
+        "explanation": "既定ブランチへ直接コミットすると変更が先に反映されます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/repositories/working-with-files/managing-files/editing-files"
+  },
+  {
+    "id": "gh055",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "リポジトリをクローンできない端末から、権限のあるブランチへ既存の画像ファイルを追加したい場合、GitHubの画面でどの操作を選びますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ファイルのBlameを表示する",
+        "explanation": "行ごとの変更履歴を調べる機能です。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリの既定ブランチ名を変更する",
+        "explanation": "既存ブランチの設定を変更する操作です。"
+      },
+      {
+        "id": "c",
+        "text": "依存関係グラフを開き、画像を添付する",
+        "explanation": "依存関係の参照機能からリポジトリファイルは追加できません。"
+      },
+      {
+        "id": "d",
+        "text": "Add fileからUpload filesを選び、ファイルを登録する",
+        "explanation": "ローカルにあるファイルをブラウザから追加できます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository"
+  },
+  {
+    "id": "gh056",
+    "domain": "repos",
+    "level": "上級",
+    "prompt": "製品の告知後、公開リポジトリのページ閲覧数とクローン数を確認します。適切な機能と理由はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "InsightsのTrafficで直近の閲覧とクローンのデータを見る",
+        "explanation": "権限を持つユーザーはTrafficで直近14日間の指標を確認できます。"
+      },
+      {
+        "id": "b",
+        "text": "Pulseで個別閲覧者の氏名を見る",
+        "explanation": "Pulseは主にリポジトリ活動の概要を示します。"
+      },
+      {
+        "id": "c",
+        "text": "依存関係グラフから全クローンを確認する",
+        "explanation": "依存関係表示の目的はソフトウェア依存関係の把握です。"
+      },
+      {
+        "id": "d",
+        "text": "Star数をクローン数として使う",
+        "explanation": "Starとクローンは異なる利用者操作です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/viewing-traffic-to-a-repository"
+  },
+  {
+    "id": "gh057",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "保守担当がリポジトリの変更の状況を調べます。Insightsで確認できる対象はどれですか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "各社員が端末内だけで保存した未コミットの変更",
+        "explanation": "GitHubに送信されていないローカル変更はグラフに表示されません。"
+      },
+      {
+        "id": "b",
+        "text": "コントリビューターの活動",
+        "explanation": "コントリビューターのグラフでコミットへの貢献状況を把握できます。"
+      },
+      {
+        "id": "c",
+        "text": "コミットの推移",
+        "explanation": "コミットのグラフはリポジトリのコミット活動を確認する用途です。"
+      },
+      {
+        "id": "d",
+        "text": "各閲覧者が見たすべてのファイル名",
+        "explanation": "個人ごとの完全な閲覧履歴をリポジトリグラフから取得する機能はありません。"
+      }
+    ],
+    "answers": [
+      "b",
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs"
+  },
+  {
+    "id": "gh058",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "既定ブランチ上のファイル内容は今後変わります。設計記録に現時点の内容を示す固定リンクを載せるにはどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "リポジトリのトップページだけをリンクする",
+        "explanation": "ファイルやバージョンが特定されません。"
+      },
+      {
+        "id": "b",
+        "text": "ファイルをウォッチする",
+        "explanation": "通知購読の操作でファイルの版を固定できません。"
+      },
+      {
+        "id": "c",
+        "text": "対象コミットを指定したパーマリンクを使う",
+        "explanation": "コミットSHAを含むリンクはその時点のファイル内容を参照します。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチ名を含むURLをそのまま使う",
+        "explanation": "ブランチ名で参照すると最新状態で表示内容が変わり得ます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/repositories/working-with-files/using-files/getting-permanent-links-to-files"
+  },
+  {
+    "id": "gh059",
+    "domain": "repos",
+    "level": "中級",
+    "prompt": "長期間運用しているリポジトリで、既存の trunk を新しい既定ブランチにするにはどこを変更しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "READMEに trunk を既定と記述する",
+        "explanation": "説明を変更してもGitHubの設定には反映されません。"
+      },
+      {
+        "id": "b",
+        "text": "trunk に default タグを付ける",
+        "explanation": "タグは既定ブランチの設定には使われません。"
+      },
+      {
+        "id": "c",
+        "text": "自分の端末だけで trunk をチェックアウトする",
+        "explanation": "ローカルの作業ブランチを変える操作です。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリの設定で既定ブランチとして trunk を選択する",
+        "explanation": "既存ブランチから既定の参照先を選べます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/changing-the-default-branch"
+  },
+  {
+    "id": "gh060",
+    "domain": "collaboration",
+    "level": "初級",
+    "prompt": "顧客から不具合の再現手順が届きました。修正コードはなく、原因調査から担当を決める段階です。まず何を作成しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "再現手順を記したIssue",
+        "explanation": "調査や修正の作業項目として担当・コメント・進捗を追えます。"
+      },
+      {
+        "id": "b",
+        "text": "差分なしのプルリクエスト",
+        "explanation": "PRは変更の提案とレビューが中心です。"
+      },
+      {
+        "id": "c",
+        "text": "新しいリリース",
+        "explanation": "修正が準備される前に成果物を配布する操作は不要です。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリのスター一覧",
+        "explanation": "関心の表示であり、作業を追跡できません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/learning-about-issues/about-issues"
+  },
+  {
+    "id": "gh061",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "不具合報告時に対象バージョンと再現手順の入力を促します。新規Issueを起票するたびに使える機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "リポジトリのウォッチ設定",
+        "explanation": "通知対象を設定する機能です。"
+      },
+      {
+        "id": "b",
+        "text": "IssueテンプレートまたはIssueフォーム",
+        "explanation": "報告に必要な項目を構造化して起票者に提示できます。"
+      },
+      {
+        "id": "c",
+        "text": "各報告者のGitのコミットテンプレート",
+        "explanation": "ローカルでのコミットメッセージ入力を補助する機能です。"
+      },
+      {
+        "id": "d",
+        "text": "PRのレビュールール",
+        "explanation": "Issue作成フォームの入力内容を指定しません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/configuring-issue-templates-for-your-repository"
+  },
+  {
+    "id": "gh062",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "Issue一覧で未解決かつ自分に割り当てられたIssueだけを探したい場合、どのフィルターが適切ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "is:issue is:closed assignee:@me",
+        "explanation": "クローズ済みのIssueが対象です。"
+      },
+      {
+        "id": "b",
+        "text": "is:issue is:open author:@me",
+        "explanation": "担当者ではなく作成者が自分のIssueを探します。"
+      },
+      {
+        "id": "c",
+        "text": "is:issue is:open assignee:@me",
+        "explanation": "対象種別、状態、担当者の条件を組み合わせています。"
+      },
+      {
+        "id": "d",
+        "text": "is:pr is:open assignee:@me",
+        "explanation": "対象がプルリクエストに限定されます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/filtering-and-searching-issues-and-pull-requests"
+  },
+  {
+    "id": "gh063",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "PRの変更内容に問題があり、正式なレビュー結果として修正を求めたい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Approveとしてレビューを提出する",
+        "explanation": "変更を承認する意思を示します。"
+      },
+      {
+        "id": "b",
+        "text": "担当者自分の通知設定を変更する",
+        "explanation": "通知の送受信設定であり、レビュー結果は登録されません。"
+      },
+      {
+        "id": "c",
+        "text": "PRを後で読むために保存する",
+        "explanation": "自分の通知管理用の操作です。"
+      },
+      {
+        "id": "d",
+        "text": "Request changesとしてレビューを提出する",
+        "explanation": "修正要求のレビュー結果と理由をまとめて伝えられます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/pull-requests/reference/pull-request-reviews"
+  },
+  {
+    "id": "gh064",
+    "domain": "collaboration",
+    "level": "初級",
+    "prompt": "会話で短いコード例を共有します。リポジトリ全体を渡さず、コード片にURLを付ける用途に適した機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Gist",
+        "explanation": "コード片や短いテキストをリンクで共有できます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Milestone",
+        "explanation": "IssueやPRを目標単位で集約します。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Codespaces",
+        "explanation": "クラウド開発環境を起動する機能です。"
+      },
+      {
+        "id": "d",
+        "text": "GitHub Sponsors",
+        "explanation": "開発者などに資金を支援する仕組みです。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists"
+  },
+  {
+    "id": "gh065",
+    "domain": "collaboration",
+    "level": "初級",
+    "prompt": "GitHubリポジトリに結び付いた複数ページの手順書を、チームでブラウザから編集したい場合は何を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "通知インボックス",
+        "explanation": "個人が通知を整理する画面です。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのWiki",
+        "explanation": "リポジトリに関連する文書を複数ページで編集できます。"
+      },
+      {
+        "id": "c",
+        "text": "プルリクエストのレビュー履歴",
+        "explanation": "提案ごとの変更の検討に使う機能です。"
+      },
+      {
+        "id": "d",
+        "text": "プロジェクトマイルストーン",
+        "explanation": "作業項目を目標や期限単位でまとめます。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/communities/documenting-your-project-with-wikis/about-wikis"
+  },
+  {
+    "id": "gh066",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "調査に必要なGitHub通知をあとで読み返したいです。通知インボックスで適切な操作はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "通知をUnsubscribeにする",
+        "explanation": "そのスレッドの通知購読を停止する操作です。"
+      },
+      {
+        "id": "b",
+        "text": "Issueに新しい担当者を割り当てる",
+        "explanation": "作業担当は設定できますが、自分の通知は保存されません。"
+      },
+      {
+        "id": "c",
+        "text": "通知をSaveして保存一覧から確認する",
+        "explanation": "保存操作は後から取り出したい通知の整理に使えます。"
+      },
+      {
+        "id": "d",
+        "text": "該当リポジトリをフォークする",
+        "explanation": "コピーを作成しても通知の保存状態は変わりません。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/subscriptions-and-notifications/how-tos/viewing-and-triaging-notifications/triaging-a-single-notification"
+  },
+  {
+    "id": "gh067",
+    "domain": "collaboration",
+    "level": "上級",
+    "prompt": "利用者の質問に回答が付きました。Q&A形式のDiscussionで、解決に役立つ返信を後から見つけやすくするにはどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "返信の全文をスター欄に移す",
+        "explanation": "スターはリポジトリ等への関心を示す操作です。"
+      },
+      {
+        "id": "b",
+        "text": "DiscussionのURLをマイルストーンへ変更する",
+        "explanation": "マイルストーンでは回答の状態を表しません。"
+      },
+      {
+        "id": "c",
+        "text": "返信を保護ブランチの承認として登録する",
+        "explanation": "ブランチ保護のレビュー要件はDiscussionの回答指定とは別です。"
+      },
+      {
+        "id": "d",
+        "text": "適切な返信を回答としてマークする",
+        "explanation": "Q&A形式では返信を回答として表示できます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/discussions/managing-discussions-for-your-community/moderating-discussions"
+  },
+  {
+    "id": "gh068",
+    "domain": "collaboration",
+    "level": "中級",
+    "prompt": "すべてのPRに「テスト結果」と「確認した影響範囲」を書いてほしい場合、作成時の入力を直接支援できる機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "プルリクエストテンプレート",
+        "explanation": "PRの説明欄に共通の見出しや確認項目を提示できます。"
+      },
+      {
+        "id": "b",
+        "text": "Issueの担当者設定",
+        "explanation": "担当を指定しますが、PR本文は生成されません。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリのトピック",
+        "explanation": "発見性を高めるキーワードです。"
+      },
+      {
+        "id": "d",
+        "text": "通知メールの配信設定",
+        "explanation": "通知経路を変更する機能です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/communities/using-templates-to-encourage-useful-issues-and-pull-requests/creating-a-pull-request-template-for-your-repository"
+  },
+  {
+    "id": "gh069",
+    "domain": "development",
+    "level": "初級",
+    "prompt": "GitHub Actionsで、ジョブのステップを実際に実行するコンピューターを何と呼びますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ワークフローファイル",
+        "explanation": "実行する内容を宣言する設定です。"
+      },
+      {
+        "id": "b",
+        "text": "ランナー",
+        "explanation": "ランナーはジョブを受け取り、そのステップを実行する環境です。"
+      },
+      {
+        "id": "c",
+        "text": "イベント",
+        "explanation": "ワークフローを開始するきっかけです。"
+      },
+      {
+        "id": "d",
+        "text": "アーティファクト",
+        "explanation": "実行の結果として保存・共有できるファイルです。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/actions/get-started/understand-github-actions"
+  },
+  {
+    "id": "gh070",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "既定で互いに独立する test と package の2ジョブがあります。test が成功してから package を実行させるには、どう定義しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "2つのジョブを同じ名前にする",
+        "explanation": "ジョブIDは区別する必要があり、依存関係も定義されません。"
+      },
+      {
+        "id": "b",
+        "text": "packageのランナーのラベルを test に変える",
+        "explanation": "ランナーの選択条件を変える操作です。"
+      },
+      {
+        "id": "c",
+        "text": "packageジョブに needs: test を指定する",
+        "explanation": "needsでジョブ依存関係を設定できます。"
+      },
+      {
+        "id": "d",
+        "text": "packageをYAMLの最後に書くだけにする",
+        "explanation": "ファイルの並び順だけでは実行依存関係は作られません。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax"
+  },
+  {
+    "id": "gh071",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "CIのテストレポートをジョブ終了後に担当者がダウンロードしたいです。どの仕組みを用いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ワークフローのトリガー名にファイル名を書く",
+        "explanation": "いつ実行するかを表す設定です。"
+      },
+      {
+        "id": "b",
+        "text": "ライブラリの依存キャッシュをレポート配布先にする",
+        "explanation": "キャッシュは主に後続実行でデータを再利用するための機能です。"
+      },
+      {
+        "id": "c",
+        "text": "ランナーのラベルだけにファイル名を付ける",
+        "explanation": "ランナーの選択情報であり、レポートを保存しません。"
+      },
+      {
+        "id": "d",
+        "text": "ランのアーティファクトとしてアップロードする",
+        "explanation": "ワークフローの実行成果を保存し、後でダウンロードできます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/actions/tutorials/store-and-share-data"
+  },
+  {
+    "id": "gh072",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "管理者が、一部の開発メンバーに組織からCopilotを割り当て、組織で利用ポリシーを管理したいとします。適切な選択肢はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "組織にGitHub Copilot Businessを導入して対象者にシートを割り当てる",
+        "explanation": "組織向けプランでメンバーへの提供と利用ポリシー管理ができます。"
+      },
+      {
+        "id": "b",
+        "text": "対象者が個人のCopilot Proを契約するだけにする",
+        "explanation": "各自の契約だけでは組織からのシート配布と管理を実現できません。"
+      },
+      {
+        "id": "c",
+        "text": "対象リポジトリを公開にする",
+        "explanation": "リポジトリの可視性を変えてもシートの割り当ては行われません。"
+      },
+      {
+        "id": "d",
+        "text": "各開発者にリポジトリのTriageを付ける",
+        "explanation": "リポジトリロールはCopilotのシート管理とは別です。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/copilot/get-started/plans"
+  },
+  {
+    "id": "gh073",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "GitHub Enterprise Cloudを利用する組織がCopilotの提供プランを選びます。正しい説明はどれですか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "GitHub Enterprise Serverを使っていれば、自動でCopilot Enterpriseのシートが付く",
+        "explanation": "GitHubの契約とCopilotの契約・割り当ては別に扱います。"
+      },
+      {
+        "id": "b",
+        "text": "Copilot EnterpriseはGitHub Enterprise Cloud向けのプランである",
+        "explanation": "利用対象となるGitHub側の契約種別に条件があります。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Enterprise Cloudを利用する組織でもCopilot Businessを選択できる",
+        "explanation": "GitHubのEnterprise Cloud契約だけでCopilot Enterpriseに限定されるわけではありません。"
+      },
+      {
+        "id": "d",
+        "text": "Copilot Enterpriseは個人契約のCopilot Proと同じ提供形態である",
+        "explanation": "提供対象と管理方法が異なります。"
+      }
+    ],
+    "answers": [
+      "b",
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/copilot/get-started/plans"
+  },
+  {
+    "id": "gh074",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "Copilot Chatの対応クライアントで生成に用いるモデルを自分で切り替えたい場合、一般にどの操作を行いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "既定エディターの配色を変更する",
+        "explanation": "表示テーマとモデル選択は独立しています。"
+      },
+      {
+        "id": "b",
+        "text": "モデル名でGitのリモートを作る",
+        "explanation": "Gitの接続先設定はチャットのモデル設定に関係しません。"
+      },
+      {
+        "id": "c",
+        "text": "チャットのモデル選択欄で利用可能なモデルを選ぶ",
+        "explanation": "選べるモデルはプラン、利用環境、組織ポリシーなどによって変わります。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリの既定ブランチをモデル名に変更する",
+        "explanation": "ブランチ名でチャットのモデルは選択されません。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model"
+  },
+  {
+    "id": "gh075",
+    "domain": "development",
+    "level": "上級",
+    "prompt": "IDEで具体的な変更目標を伝え、関連ファイルの特定と複数ファイルの編集をCopilotに進めてもらいたい場合、対応する機能はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "エディターの単語補完だけを使う",
+        "explanation": "単語補完は複数ファイルにまたがる作業の委任機能ではありません。"
+      },
+      {
+        "id": "b",
+        "text": "Copilotのシートを別の人へ割り当てる",
+        "explanation": "組織で利用できる人を管理する操作です。"
+      },
+      {
+        "id": "c",
+        "text": "変更対象をCodespacesのポート一覧に登録する",
+        "explanation": "ポート管理は実行中サービスへの接続に使います。"
+      },
+      {
+        "id": "d",
+        "text": "IDEのエージェントモード",
+        "explanation": "目標に沿って関連箇所を調べ、複数ファイルの変更を反復できます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode"
+  },
+  {
+    "id": "gh076",
+    "domain": "development",
+    "level": "中級",
+    "prompt": "Codespace内の開発サーバーを自分のブラウザから確認します。通常どの機能を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Codespacesのポート転送",
+        "explanation": "コンテナー内で待ち受けるサービスへブラウザからアクセスできます。"
+      },
+      {
+        "id": "b",
+        "text": "GitHub Pagesのソースブランチ設定",
+        "explanation": "リポジトリを基に静的サイトを公開する機能です。"
+      },
+      {
+        "id": "c",
+        "text": "依存関係グラフ",
+        "explanation": "ライブラリなどの依存関係を表示します。"
+      },
+      {
+        "id": "d",
+        "text": "コミットの署名",
+        "explanation": "履歴の真正性確認に使います。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace"
+  },
+  {
+    "id": "gh077",
+    "domain": "development",
+    "level": "上級",
+    "prompt": "既存のCodespaceで開発コンテナー設定を編集しました。変更内容で環境を作り直すにはどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "コンテナーの転送ポートを追加する",
+        "explanation": "既存サービスへの接続方法を変更する操作です。"
+      },
+      {
+        "id": "b",
+        "text": "コンテナーをリビルドする",
+        "explanation": "既存Codespaceのコンテナーを新しい構成に基づいて作り直せます。"
+      },
+      {
+        "id": "c",
+        "text": "同じブラウザのタブを再読み込みするだけ",
+        "explanation": "編集画面の更新だけではコンテナー構成を再生成しません。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリにスターを付け直す",
+        "explanation": "Codespaceの環境構成に影響しません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/codespaces/developing-in-a-codespace/rebuilding-the-container-in-a-codespace"
+  },
+  {
+    "id": "gh078",
+    "domain": "projects",
+    "level": "中級",
+    "prompt": "1つのProjectの中で、営業担当に優先度の高い項目だけ見せるビューを作りたい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "項目ごとに別々のリポジトリを作る",
+        "explanation": "ビュー内の絞り込みのためにリポジトリ分割は不要です。"
+      },
+      {
+        "id": "b",
+        "text": "Projectの共有URLだけを変更する",
+        "explanation": "URLを変更しても表示条件は絞り込まれません。"
+      },
+      {
+        "id": "c",
+        "text": "ビューに優先度のフィルターを適用する",
+        "explanation": "同じProjectの項目から条件に一致するものだけを表示できます。"
+      },
+      {
+        "id": "d",
+        "text": "不要な項目をすべて削除する",
+        "explanation": "他のビューでも必要なデータまで失われます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/filtering-projects"
+  },
+  {
+    "id": "gh079",
+    "domain": "projects",
+    "level": "中級",
+    "prompt": "複数リポジトリから集めた作業に P0・P1・P2 の優先度を付け、1項目につき値を1つにしたい場合は何を設定しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "日付フィールドに P0 などを書き込む",
+        "explanation": "日付フィールドは日付を保存するための型です。"
+      },
+      {
+        "id": "b",
+        "text": "項目にP0とP1の両方のラベルを付ける",
+        "explanation": "複数のラベルを付けると値を1つにする条件を満たしません。"
+      },
+      {
+        "id": "c",
+        "text": "ロードマップビューを日付で並べ替える",
+        "explanation": "表示順を変更するだけで優先度の値は保存されません。"
+      },
+      {
+        "id": "d",
+        "text": "Projectに優先度の単一選択フィールドを作る",
+        "explanation": "定義した選択肢から各項目に1つの値を選べます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/understanding-fields/about-single-select-fields"
+  },
+  {
+    "id": "gh080",
+    "domain": "projects",
+    "level": "初級",
+    "prompt": "IssueやPRに「顧客影響あり」という共通カテゴリを付けて絞り込みたい場合、リポジトリで設定するものはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "ラベル",
+        "explanation": "分類用のラベルを作り、複数のIssueやPRに適用できます。"
+      },
+      {
+        "id": "b",
+        "text": "担当者",
+        "explanation": "作業する人を表す項目です。"
+      },
+      {
+        "id": "c",
+        "text": "コミットのタグ",
+        "explanation": "Gitのコミットを参照する名前です。"
+      },
+      {
+        "id": "d",
+        "text": "通知へのスター",
+        "explanation": "リポジトリの作業項目に分類を設定する仕組みではありません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/issues/using-labels-and-milestones-to-track-work/managing-labels"
+  },
+  {
+    "id": "gh081",
+    "domain": "projects",
+    "level": "初級",
+    "prompt": "顧客からの問い合わせを調査する担当者をIssue上で明確にしたいです。どの項目を設定しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Topic",
+        "explanation": "リポジトリの分類と発見に使うキーワードです。"
+      },
+      {
+        "id": "b",
+        "text": "Assignees",
+        "explanation": "作業を担当する人をIssue上で明示できます。"
+      },
+      {
+        "id": "c",
+        "text": "Labels",
+        "explanation": "分類に使う項目で、正式な担当者欄にはなりません。"
+      },
+      {
+        "id": "d",
+        "text": "Milestone",
+        "explanation": "目標のまとまりを表し、担当者の指定には使いません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users"
+  },
+  {
+    "id": "gh082",
+    "domain": "projects",
+    "level": "初級",
+    "prompt": "Issueでログの提出手順を何度も返信します。ひな形を自分のコメント欄へ呼び出すには何を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Issueのマイルストーン",
+        "explanation": "作業のまとまりと進捗を追う機能です。"
+      },
+      {
+        "id": "b",
+        "text": "変更のBlame表示",
+        "explanation": "ファイルの行を更新した履歴を表示します。"
+      },
+      {
+        "id": "c",
+        "text": "保存済み返信",
+        "explanation": "頻用文を保存し、コメント作成時に呼び出して編集できます。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリの自動追加ワークフロー",
+        "explanation": "条件に応じてProjectへ項目を追加します。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies"
+  },
+  {
+    "id": "gh083",
+    "domain": "projects",
+    "level": "上級",
+    "prompt": "Projectで完了項目の推移を見たいです。時点ごとの変化を把握するにはどれが適切ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "状態別の現在のボードを一度だけ見る",
+        "explanation": "現在の内訳は分かりますが、時系列の変化は分かりません。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのTrafficで閲覧数を見る",
+        "explanation": "閲覧数はProject項目の完了状況とは別の指標です。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリのトピックを追加する",
+        "explanation": "発見性向上の機能で、進捗を集計しません。"
+      },
+      {
+        "id": "d",
+        "text": "ProjectのInsightsで履歴チャートを使う",
+        "explanation": "履歴チャートは時間に伴う項目の変化を可視化できます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects"
+  },
+  {
+    "id": "gh084",
+    "domain": "security",
+    "level": "初級",
+    "prompt": "GitHubのパスキーでサインインする仕組みに近い説明はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "端末やパスキープロバイダーが管理する公開鍵資格情報を使う",
+        "explanation": "端末のPINや生体認証などでパスキーを利用でき、フィッシングへの耐性があります。"
+      },
+      {
+        "id": "b",
+        "text": "Gitのコミット署名を毎回GitHubの画面にコピーする",
+        "explanation": "コミット署名は履歴の検証に使うものです。"
+      },
+      {
+        "id": "c",
+        "text": "全端末で共有する固定のワンタイムコードを使う",
+        "explanation": "パスキーは公開鍵に基づく認証方式です。"
+      },
+      {
+        "id": "d",
+        "text": "パスワードをPRの下書きに保存して使う",
+        "explanation": "下書きは認証情報の保存先ではありません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/authentication/authenticating-with-a-passkey/about-passkeys"
+  },
+  {
+    "id": "gh085",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "二要素認証用の端末を紛失したときに備える方法はどれですか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "通知メールの購読を停止する",
+        "explanation": "認証の回復手段は追加されません。"
+      },
+      {
+        "id": "b",
+        "text": "回復コードを安全な別の場所に保管する",
+        "explanation": "通常の第二要素にアクセスできないときに使うためのコードです。"
+      },
+      {
+        "id": "c",
+        "text": "別の対応する認証方法も登録しておく",
+        "explanation": "別手段を使えると一つの端末の喪失に備えられます。"
+      },
+      {
+        "id": "d",
+        "text": "回復コードを公開リポジトリに置く",
+        "explanation": "コードはアカウント回復に使えるため公開できません。"
+      }
+    ],
+    "answers": [
+      "b",
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication-recovery-methods"
+  },
+  {
+    "id": "gh086",
+    "domain": "security",
+    "level": "初級",
+    "prompt": "公開前の顧客資料をリポジトリに置き、明示的にアクセスを許可した関係者に共有したい場合は、どの可視性を選びますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Internal",
+        "explanation": "Enterpriseのメンバーに原則公開されるため、関係者限定の要件より広くなります。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリのトピックを非表示にする",
+        "explanation": "トピックの有無は読み取り権限を制御しません。"
+      },
+      {
+        "id": "c",
+        "text": "Private",
+        "explanation": "プライベートリポジトリは権限のあるユーザーにアクセスを制限できます。"
+      },
+      {
+        "id": "d",
+        "text": "Public",
+        "explanation": "公開リポジトリはインターネット上の誰でも閲覧できます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/repositories/creating-and-managing-repositories/about-repositories"
+  },
+  {
+    "id": "gh087",
+    "domain": "security",
+    "level": "上級",
+    "prompt": "GitHub Enterprise Cloudで、インターネットに公開せずEnterpriseのメンバーにコードを共有する既定の選択肢はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Publicリポジトリ",
+        "explanation": "エンタープライズ外にも公開されます。"
+      },
+      {
+        "id": "b",
+        "text": "Privateリポジトリを作ってアクセス権を誰にも付与しない",
+        "explanation": "権限のないEnterpriseメンバーは参照できません。"
+      },
+      {
+        "id": "c",
+        "text": "すべてのブランチにマージ保護を設定する",
+        "explanation": "取り込みは制御できますがリポジトリの閲覧範囲は変わりません。"
+      },
+      {
+        "id": "d",
+        "text": "Internalリポジトリ",
+        "explanation": "エンタープライズ内の共有を目的とした可視性です。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/enterprise-cloud@latest/repositories/creating-and-managing-repositories/about-repositories"
+  },
+  {
+    "id": "gh088",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "Organizationのメンバーとリポジトリを組織全体で管理する責任者に対応するロールはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Organization owner",
+        "explanation": "組織全体と組織が所有するリポジトリに対する管理権限を持ちます。"
+      },
+      {
+        "id": "b",
+        "text": "Outside collaborator",
+        "explanation": "招待された個別のリポジトリにアクセスする立場です。"
+      },
+      {
+        "id": "c",
+        "text": "リポジトリのTriage",
+        "explanation": "IssueやPRの整理など、特定リポジトリの権限です。"
+      },
+      {
+        "id": "d",
+        "text": "IssueのAssignee",
+        "explanation": "個々の作業の担当者であり組織ロールではありません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/organizations/managing-peoples-access-to-your-organization-with-roles/roles-in-an-organization"
+  },
+  {
+    "id": "gh089",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "顧客支援の12人に複数リポジトリを同じ権限で共有し、異動時の管理を集約したい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "全リポジトリに同じStarを付ける",
+        "explanation": "Starはアクセスを付与する操作ではありません。"
+      },
+      {
+        "id": "b",
+        "text": "Organizationにチームを作り、必要なリポジトリにチーム単位でアクセスを付ける",
+        "explanation": "個人ごとの付与を繰り返さず、チームのメンバーと権限で管理できます。"
+      },
+      {
+        "id": "c",
+        "text": "全員にOrganization ownerを割り当てる",
+        "explanation": "必要なリポジトリより広い管理権限を与えます。"
+      },
+      {
+        "id": "d",
+        "text": "共有の個人アカウントとパスワードを作る",
+        "explanation": "個別の権限管理や行動の追跡が難しくなります。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/organizations/organizing-members-into-teams/about-teams"
+  },
+  {
+    "id": "gh090",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "組織に加入しない外部協力者に、Organization所有の特定リポジトリだけを共有したい場合はどうしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Organizationの基本権限を全体で引き上げる",
+        "explanation": "特定の協力者にだけ権限を付与する方法ではありません。"
+      },
+      {
+        "id": "b",
+        "text": "全リポジトリをPublicにする",
+        "explanation": "招待された協力者以外も閲覧できてしまいます。"
+      },
+      {
+        "id": "c",
+        "text": "対象リポジトリへ外部コラボレーターとして招待する",
+        "explanation": "Organization全体のメンバーにせず、指定リポジトリだけに権限を与えられます。"
+      },
+      {
+        "id": "d",
+        "text": "Organization ownerに招待する",
+        "explanation": "組織全体の管理が可能になり目的より広い権限です。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-outside-collaborators/adding-outside-collaborators-to-repositories-in-your-organization"
+  },
+  {
+    "id": "gh091",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "Organizationの各メンバーに適用するリポジトリアクセスの基本権限は、誰への既定値ですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "招待していない一般の閲覧者",
+        "explanation": "パブリックリポジトリの公開範囲は別の仕組みです。"
+      },
+      {
+        "id": "b",
+        "text": "全リポジトリの外部コラボレーター",
+        "explanation": "外部コラボレーターの権限はリポジトリごとに設定されます。"
+      },
+      {
+        "id": "c",
+        "text": "PRにコメントした全員",
+        "explanation": "コメントの有無で基本権限は割り当てられません。"
+      },
+      {
+        "id": "d",
+        "text": "Organizationメンバー",
+        "explanation": "基本権限はOrganizationメンバーに対する基準で、個別に多くの権限を与えることもできます。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization"
+  },
+  {
+    "id": "gh092",
+    "domain": "security",
+    "level": "上級",
+    "prompt": "保護ブランチにマージコミットを含めず、直線的な履歴を維持したい場合に着目する設定はどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Require linear history",
+        "explanation": "ブランチへのマージコミットのプッシュを防ぎ、履歴を直線的に保ちます。"
+      },
+      {
+        "id": "b",
+        "text": "Require signed commits",
+        "explanation": "署名を要求する設定であり、履歴が直線的になる保証はありません。"
+      },
+      {
+        "id": "c",
+        "text": "Require conversation resolution before merging",
+        "explanation": "未解決のレビュー会話を残さないための設定です。"
+      },
+      {
+        "id": "d",
+        "text": "リポジトリの可視性をPrivateにする",
+        "explanation": "閲覧範囲が変わりますが、許可されるコミットの形は変わりません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches"
+  },
+  {
+    "id": "gh093",
+    "domain": "security",
+    "level": "中級",
+    "prompt": "組織で特定のCopilot機能の利用可否を統一したい場合、管理者が確認する場所はどこですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "既定ブランチのCODEOWNERS",
+        "explanation": "コードのレビュー担当を指定する仕組みです。"
+      },
+      {
+        "id": "b",
+        "text": "組織のCopilotポリシー設定",
+        "explanation": "対象の機能を組織単位で管理でき、Enterprise側のポリシーが適用される場合もあります。"
+      },
+      {
+        "id": "c",
+        "text": "各リポジトリのIssueテンプレート",
+        "explanation": "IssueのフォームはCopilot機能の有効化を管理しません。"
+      },
+      {
+        "id": "d",
+        "text": "各利用者の通知インボックス",
+        "explanation": "通知の管理画面から組織の利用可否は変更できません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies"
+  },
+  {
+    "id": "gh094",
+    "domain": "security",
+    "level": "上級",
+    "prompt": "チーム責任者にリポジトリの管理作業を委任する一方、アクセス権限やリポジトリ削除などの機密・破壊的操作は任せたくありません。適切な標準ロールはどれですか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "Read",
+        "explanation": "閲覧が中心で保守の権限が不足します。"
+      },
+      {
+        "id": "b",
+        "text": "Triage",
+        "explanation": "Issue・PRなどの整理が中心で、ここで必要なリポジトリの保守全般は対象外です。"
+      },
+      {
+        "id": "c",
+        "text": "Maintain",
+        "explanation": "機密性の高い操作を含むAdminより範囲を抑えて保守を委任できます。"
+      },
+      {
+        "id": "d",
+        "text": "Admin",
+        "explanation": "リポジトリの機密設定や破壊的な操作を含みます。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization"
+  },
+  {
+    "id": "gh095",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "社内の共通ライブラリで、部門の垣根を越えて変更を提案・レビューし、コードそのものは組織内で共有します。どの実践に当たりますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "公開オープンソース化",
+        "explanation": "組織外からも利用・貢献できる公開の手順に当たり、今回の要件と異なります。"
+      },
+      {
+        "id": "b",
+        "text": "リポジトリの個人所有への移行",
+        "explanation": "部門横断の共同開発を促す運用とは結び付きません。"
+      },
+      {
+        "id": "c",
+        "text": "GitHub Sponsorsへの登録",
+        "explanation": "資金支援を受けるための取り組みです。"
+      },
+      {
+        "id": "d",
+        "text": "InnerSource",
+        "explanation": "オープンソースの協働方法を社内の開発に取り入れる考え方です。"
+      }
+    ],
+    "answers": [
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource"
+  },
+  {
+    "id": "gh096",
+    "domain": "community",
+    "level": "初級",
+    "prompt": "関心のある開発者がGitHubで公開している活動の更新をホームフィードで見たい場合は何をしますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "開発者のGitHubプロフィールでFollowする",
+        "explanation": "フォローすると公開アクティビティを発見しやすくなります。"
+      },
+      {
+        "id": "b",
+        "text": "任意のリポジトリをWatchすれば全活動が分かる",
+        "explanation": "Watchは対象リポジトリの通知設定です。"
+      },
+      {
+        "id": "c",
+        "text": "開発者のプロフィールをコードの所有者として設定する",
+        "explanation": "CODEOWNERSはレビュー担当を指定するファイルです。"
+      },
+      {
+        "id": "d",
+        "text": "自分のプロフィールを非公開にする",
+        "explanation": "他の開発者の活動購読は行われません。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/get-started/exploring-projects-on-github/following-people"
+  },
+  {
+    "id": "gh097",
+    "domain": "community",
+    "level": "初級",
+    "prompt": "公開したサンプルリポジトリを、同じ技術に関心のある人に見つけてもらいたいです。どの設定が役立ちますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "すべての通知を一括で既読にする",
+        "explanation": "個人の通知整理でありリポジトリの発見性は変わりません。"
+      },
+      {
+        "id": "b",
+        "text": "技術や用途を表すリポジトリトピックを追加する",
+        "explanation": "関連トピックからリポジトリを検索・探索できます。"
+      },
+      {
+        "id": "c",
+        "text": "プルリクエストに担当者を付ける",
+        "explanation": "個々の作業の担当を示します。"
+      },
+      {
+        "id": "d",
+        "text": "既定ブランチを一時ブランチに切り替える",
+        "explanation": "発見用のキーワードを追加する操作ではありません。"
+      }
+    ],
+    "answers": [
+      "b"
+    ],
+    "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/classifying-your-repository-with-topics"
+  },
+  {
+    "id": "gh098",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "イベントで紹介された公開リポジトリを、自分のアカウントでテーマごとに整理して後から探したい場合は何を使いますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "すべてを自分のOrganizationにフォークする",
+        "explanation": "変更用のコピーが増え、今回の参照・整理には不要です。"
+      },
+      {
+        "id": "b",
+        "text": "自分をそれぞれのリポジトリの担当にする",
+        "explanation": "作業の割り当てであり、個人の参照リストは作成されません。"
+      },
+      {
+        "id": "c",
+        "text": "Starを付けて、スター付きリポジトリをリストで整理する",
+        "explanation": "スターとリストで関心のあるリポジトリを後から見つけやすくできます。"
+      },
+      {
+        "id": "d",
+        "text": "すべてのリポジトリをWatchする",
+        "explanation": "通知を購読する機能であり、テーマ別の整理が目的ではありません。"
+      }
+    ],
+    "answers": [
+      "c"
+    ],
+    "reference": "https://docs.github.com/en/enterprise-cloud@latest/get-started/exploring-projects-on-github/saving-repositories-with-stars"
+  },
+  {
+    "id": "gh099",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "初参加者向けの作業と、経験を問わず協力を募集する作業を区別して示すにはどうしますか。2つ選んでください。",
+    "options": [
+      {
+        "id": "a",
+        "text": "協力を求める課題に help wanted を付ける",
+        "explanation": "その作業にコミュニティからの手助けを求めていることを示します。"
+      },
+      {
+        "id": "b",
+        "text": "初参加者全員をOrganization ownerにする",
+        "explanation": "組織管理権限を付与しても、参加者向けの課題は分類されません。"
+      },
+      {
+        "id": "c",
+        "text": "通知をすべて保存済みにする",
+        "explanation": "個人の受信箱を整理する操作で、課題の発見にはつながりません。"
+      },
+      {
+        "id": "d",
+        "text": "取り組みやすい課題に good first issue を付ける",
+        "explanation": "初参加者が始めやすい作業を見つける目印になります。"
+      }
+    ],
+    "answers": [
+      "a",
+      "d"
+    ],
+    "reference": "https://docs.github.com/en/communities/setting-up-your-project-for-healthy-contributions/encouraging-helpful-contributions-to-your-project-with-labels"
+  },
+  {
+    "id": "gh100",
+    "domain": "community",
+    "level": "中級",
+    "prompt": "オープンソースの保守チームがリポジトリ上に資金支援の案内ボタンを表示したいです。どれを設定しますか。",
+    "options": [
+      {
+        "id": "a",
+        "text": "FUNDING.yml",
+        "explanation": "対象サービスのアカウント情報を使い、リポジトリに支援への導線を表示できます。"
+      },
+      {
+        "id": "b",
+        "text": "CODEOWNERS",
+        "explanation": "パスごとのレビュー担当を指定します。"
+      },
+      {
+        "id": "c",
+        "text": "SECURITY.md",
+        "explanation": "脆弱性報告先や対象バージョンの案内に使います。"
+      },
+      {
+        "id": "d",
+        "text": ".gitignore",
+        "explanation": "追跡対象外のファイルを設定します。"
+      }
+    ],
+    "answers": [
+      "a"
+    ],
+    "reference": "https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/displaying-a-sponsor-button-in-your-repository"
   }
 ]
