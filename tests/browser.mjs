@@ -136,7 +136,7 @@ try {
   await call('Network.emulateNetworkConditions', { offline: true, latency: 0, downloadThroughput: 0, uploadThroughput: 0 });
   await call('Page.navigate', { url: base });
   await onPage('ダッシュボード');
-  assert.match(await evaluate("document.querySelector('#view').textContent"), /30 問/);
+  assert.match(await evaluate("document.querySelector('#view').textContent"), /100 問/);
   assert.equal(await evaluate('document.documentElement.dataset.theme'), 'dark');
   assert.deepEqual(errors, []);
   console.log('Chromium: レスポンシブ・サブパス・通常学習・復習・模試・履歴・オフライン・実行時例外を検証');

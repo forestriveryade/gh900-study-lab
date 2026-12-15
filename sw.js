@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = 'gh900-study-lab:' + scope + ':';
-const cacheName = prefix + 'v1.1.0';
+const cacheName = prefix + 'v1.1.1';
 const files = [
   './', './index.html', './css/style.css', './js/app.js', './js/quiz.js',
   './js/storage.js', './js/firebase-config.js', './js/firebase-client.js', './js/sync-model.js', './js/sync.js', './data/questions.json', './manifest.webmanifest',

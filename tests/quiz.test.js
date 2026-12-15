@@ -13,11 +13,15 @@ const trial = (q, selected = q.answers, day = today) => ({
   id: q.id, selected, day, at: day + 'T12:00:00.000Z', mode: 'daily',
 });
 
-test('30問以上、初期30問の分野配分、固定ID、全選択肢の解説と公式URL', () => {
-  assert.ok(bank.length >= 30);
+test('100問の分野配分、固定ID、重複、全選択肢の解説と公式URL', () => {
+  assert.equal(bank.length, 100);
+  const distribution = Object.keys(domains).map(key => bank.filter(q => q.domain === key).length);
+  assert.deepEqual(distribution, [28, 13, 13, 13, 9, 15, 9]);
+  assert.deepEqual(bank.map(q => q.id), Array.from({ length: 100 }, (_, i) =>
+    'gh' + String(i + 1).padStart(3, '0')));
+  const normalized = prompt => prompt.normalize('NFKC').replace(/[\s\p{P}]/gu, '').toLowerCase();
+  assert.equal(new Set(bank.map(q => normalized(q.prompt))).size, bank.length);
   assert.deepEqual(Object.keys(domains).map(key => bank.slice(0, 30).filter(q => q.domain === key).length), [8,4,4,4,3,4,3]);
-  assert.equal(new Set(bank.map(q => q.id)).size, bank.length);
-  assert.equal(new Set(bank.map(q => q.prompt)).size, bank.length);
   assert.deepEqual(new Set(bank.map(q => q.level)), new Set(['初級', '中級', '上級']));
   for (const q of bank) {
     assert.match(q.id, /^gh\d+$/);
@@ -26,11 +30,14 @@ test('30問以上、初期30問の分野配分、固定ID、全選択肢の解�
     assert.equal(q.options.length, 4);
     assert.equal(new Set(q.options.map(o => o.id)).size, 4);
     assert.equal(new Set(q.options.map(o => o.text)).size, 4);
-    assert.ok(q.options.every(o => o.text && o.explanation.length > 8));
+    assert.ok(q.options.every(o => o.text.trim() && o.explanation.trim().length > 8), q.id);
+    assert.equal(new Set(q.options.map(o => o.explanation.trim())).size, 4, q.id);
     assert.equal(new Set(q.answers).size, q.answers.length);
     assert.ok(q.answers.length > 0 && q.answers.length < 4);
     assert.ok(q.answers.every(id => q.options.some(o => o.id === id)));
-    assert.equal(new URL(q.reference).origin, 'https://docs.github.com');
+    assert.ok(['https://docs.github.com', 'https://git-scm.com'].includes(new URL(q.reference).origin), q.id);
+    const choiceCount = q.prompt.match(/([234])つ選んでください/);
+    assert.equal(q.answers.length, choiceCount ? Number(choiceCount[1]) : 1, q.id);
   }
 });
 
@@ -93,6 +100,7 @@ test('模擬試験は重複なし、未回答を含む採点と分野別内訳',
   const shuffled = shuffle(bank, () => 0).slice(0, 30);
   assert.equal(new Set(shuffled).size, 30);
   assert.notDeepEqual(shuffled, bank.slice(0, 30));
+  assert.ok(shuffled.some(q => Number(q.id.slice(2)) > 30));
   const answers = new Map(shuffled.slice(0, 24).map(q => [q.id, q.answers]));
   const result = score(shuffled, answers);
   assert.equal(result.rate, 80);
